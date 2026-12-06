@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Time Travellers | English 5th Grade</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a kids' video game – bold, bright, fun, never academic.
+   IDEA: a time-travel adventure map; each grammar task is a mission.
+   PICTURE: hand-drawn SVG worlds (island, bridge, storm), avatars, portal.
+   COLOUR/TYPE: night-sky indigo, sunny yellow, orange, teal; Baloo 2 + Nunito.
+   LAYOUT: one column, chunky game buttons, sticky bottom action bar. */
+:root{--fh:"Baloo 2","Arial Rounded MT Bold","Trebuchet MS",Nunito,system-ui,sans-serif;--sky:#1d1650;--sky2:#2b1f73;--ink:#1f1a3d;--paper:#fffaf0;--sun:#ffd23f;--orange:#ff8a3d;--teal:#21c7be;--green:#38c172;--red:#ff5a5f;--purple:#7b5cff;--muted:#6b6690}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+html{background:var(--sky)}
+body{font:17px/1.5 Nunito,system-ui,sans-serif;color:var(--ink);background:var(--sky) radial-gradient(ellipse 120% 900px at 50% -10%,#3b2ca0 0%,var(--sky2) 40%,var(--sky) 100%) no-repeat;min-height:100vh;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(2px 2px at 20px 30px,#fff8 50%,transparent 51%),radial-gradient(1.5px 1.5px at 120px 80px,#fff6 50%,transparent 51%),radial-gradient(2px 2px at 200px 160px,#fff7 50%,transparent 51%),radial-gradient(1px 1px at 60px 200px,#fff9 50%,transparent 51%);background-size:240px 240px;opacity:.7}
+h1,h2,h3,.game{font-family:var(--fh);line-height:1.05;margin:0}
+button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+input,textarea{font:inherit;font-size:17px}
+.wrap{position:relative;max-width:760px;margin:0 auto;padding:16px 16px 120px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:10px 26px;border:0;border-radius:16px;background:var(--orange);color:#fff;font-family:var(--fh);font-weight:800;font-size:21px;letter-spacing:.5px;box-shadow:0 6px 0 #c95a17;transition:transform .08s}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #c95a17}
+.btn:disabled{background:#b9b4d6;box-shadow:0 6px 0 #8e88b5;cursor:not-allowed}
+.btn.teal{background:var(--teal);box-shadow:0 6px 0 #138a84}.btn.green{background:var(--green);box-shadow:0 6px 0 #23864d}
+.btn.ghost{background:#ffffff1f;box-shadow:none;color:#fff;font-size:17px;min-height:44px;padding:8px 16px}
+.btn.big{width:100%;font-size:24px;min-height:60px}
+.card{background:var(--paper);border-radius:22px;padding:20px;box-shadow:0 8px 0 #0003}
+.white{color:#fff}.muted{color:var(--muted)}
+:focus-visible{outline:4px solid var(--sun);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+/* top bar */
+.top{display:flex;align-items:center;gap:10px;margin-bottom:14px;color:#fff}
+.top .av{width:46px;height:46px;border-radius:50%;background:#fff;flex:none;padding:3px}
+.top .who{flex:1;font-weight:800;line-height:1.2}.top .who small{display:block;font-weight:700;opacity:.75;font-size:13px}
+.xp{display:flex;align-items:center;gap:6px;background:#0005;border-radius:99px;padding:6px 12px;font-weight:800;color:var(--sun);white-space:nowrap}
+.teacherbar{background:var(--sun);color:var(--ink);font-weight:800;text-align:center;border-radius:12px;padding:6px 10px;margin-bottom:12px;font-size:14px}
+/* login */
+.hero{text-align:center;color:#fff;padding-top:8px}
+.logo{display:inline-block;background:#fff;border-radius:16px;padding:8px 14px;box-shadow:0 6px 0 #0003}
+.logo img{display:block;height:58px;width:auto}
+.portal{width:min(300px,78vw);height:auto;margin:6px auto -6px;display:block}
+.portal .spin{transform-origin:150px 150px;animation:spin 14s linear infinite}
+.portal .spin2{transform-origin:150px 150px;animation:spin 9s linear infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.title{font-size:clamp(44px,11vw,72px);color:var(--sun);text-shadow:0 5px 0 #c95a17,0 10px 24px #0007;letter-spacing:1px}
+.sub{font-size:19px;font-weight:800;opacity:.9;margin:6px 0 18px}
+.login{max-width:440px;margin:0 auto;text-align:left}
+.login label{font-weight:800;display:block;margin-bottom:8px;color:var(--ink);font-size:19px}
+.field{width:100%;min-height:56px;border:3px solid #d9d3f5;border-radius:14px;padding:10px 14px;background:#fff;color:var(--ink)}
+.field:focus{border-color:var(--purple);outline:none}
+.err{color:var(--red);font-weight:800;min-height:24px;margin:8px 0 4px}
+.tags{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:18px 0 0}
+.tag{background:#ffffff1f;color:#fff;border-radius:99px;padding:6px 14px;font-weight:800;font-size:15px}
+</style>
+
+<style>
+/* avatar picker */
+.avgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}
+.avpick{background:#fff;border:4px solid transparent;border-radius:20px;padding:10px 6px 6px;box-shadow:0 5px 0 #0002}
+.avpick svg{width:100%;height:auto;max-width:110px;display:block;margin:0 auto}
+.avpick span{display:block;font-weight:800;font-family:var(--fh);font-size:18px}
+.avpick.on{border-color:var(--orange);transform:translateY(-3px)}
+/* hub */
+.modes{display:grid;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:600px){.modes{grid-template-columns:minmax(0,1fr)}}
+.mode{border-radius:22px;padding:18px;color:#fff;position:relative;overflow:hidden;box-shadow:0 8px 0 #0004;text-align:left;border:0;width:100%}
+.mode.E{background:linear-gradient(160deg,#2fd27c,#16946a)}.mode.H{background:linear-gradient(160deg,#ff7a59,#d63b5c)}
+.mode h3{font-size:30px}.mode p{margin:4px 0 12px;font-weight:700;opacity:.95}
+.mode .ico{position:absolute;right:-6px;top:-6px;width:96px;opacity:.95}
+.bar{height:14px;background:#0003;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--sun);border-radius:99px}
+.mode .go{display:inline-block;margin-top:12px;background:#fff;color:var(--ink);font-family:var(--fh);font-weight:800;font-size:19px;border-radius:12px;padding:6px 16px}
+.codebox{margin-top:18px;text-align:center}
+.codebox .lbl{font-weight:800;color:var(--muted);text-transform:none}
+.bignum{font-family:var(--fh);font-weight:800;font-size:64px;color:var(--purple);line-height:1}
+.word{display:inline-block;font-family:var(--fh);font-weight:800;font-size:34px;letter-spacing:3px;background:var(--sun);border-radius:14px;padding:4px 18px;margin:4px 0;box-shadow:0 5px 0 #d1a514}
+.steps{display:grid;gap:8px;text-align:left;margin:14px 0 0;padding:0;list-style:none;counter-reset:s}
+.steps li{display:flex;gap:10px;align-items:flex-start;font-weight:700}
+.steps li::before{counter-increment:s;content:counter(s);flex:none;width:30px;height:30px;border-radius:50%;background:var(--teal);color:#fff;font-family:var(--fh);font-weight:800;display:grid;place-items:center}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:16px}
+</style>
+
+<style>
+/* map */
+.world{margin:18px 0 6px}
+.wban{position:relative;border-radius:22px;overflow:hidden;box-shadow:0 8px 0 #0004}
+.wban svg{display:block;width:100%;height:auto}
+.wban .cap{position:absolute;left:16px;bottom:12px;color:#fff;text-shadow:0 3px 8px #0009}
+.wban .cap small{display:block;font-family:Nunito,system-ui,sans-serif;font-weight:800;font-size:14px;opacity:.95}
+.wban .cap b{font-family:var(--fh);font-size:28px;line-height:1}
+.path{position:relative;padding:8px 0}
+.node{display:flex;align-items:center;gap:14px;margin:14px 0;width:100%;background:none;border:0;color:#fff;text-align:left;padding:0}
+.node:nth-child(even){flex-direction:row-reverse;text-align:right}
+.dot{flex:none;width:72px;height:72px;border-radius:50%;display:grid;place-items:center;font-family:var(--fh);font-weight:800;font-size:30px;background:#ffffff26;color:#ffffff99;border:4px solid #ffffff40;position:relative}
+.node.open .dot{background:var(--orange);color:#fff;border-color:#ffd9bd;box-shadow:0 6px 0 #c95a17;animation:pulse 1.6s ease-in-out infinite}
+.node.done .dot{background:var(--sun);color:var(--ink);border-color:#fff3c0;box-shadow:0 6px 0 #d1a514}
+@keyframes pulse{50%{transform:scale(1.08)}}
+.node .lbl{flex:1}.node .lbl b{display:block;font-family:var(--fh);font-size:21px;line-height:1.1}
+.node .lbl small{font-weight:700;opacity:.8}
+.node.locked{cursor:not-allowed}.node.locked .lbl{opacity:.55}
+.stars{color:var(--sun);letter-spacing:2px;font-size:18px}
+.stars .off{color:#ffffff40}
+.node .me{position:absolute;width:44px;height:44px;top:-22px;right:-18px;background:#fff;border-radius:50%;padding:2px;box-shadow:0 3px 0 #0003}
+</style>
+
+<style>
+/* mission */
+.mhead{display:flex;align-items:center;gap:10px;color:#fff;margin-bottom:10px}
+.mhead h2{font-size:26px;flex:1}
+.mhead .pill{background:#0005;border-radius:99px;padding:4px 12px;font-weight:800;font-size:14px;white-space:nowrap}
+.power{background:linear-gradient(135deg,#6a4cff,#9b5cff);color:#fff;border-radius:18px;padding:12px 16px;margin-bottom:14px;box-shadow:0 6px 0 #4a2fc7}
+.power summary{cursor:pointer;font-family:var(--fh);font-weight:800;font-size:20px;list-style:none;display:flex;align-items:center;gap:8px}
+.power summary::-webkit-details-marker{display:none}
+.power summary::after{content:"▾";margin-left:auto}
+.power[open] summary::after{content:"▴"}
+.power ul{margin:8px 0 2px;padding-left:20px}.power li{margin:4px 0}
+.ask{font-weight:800;font-size:19px;margin:0 0 14px}
+.q{padding:12px 0;border-bottom:2px dashed #e6e0f7}.q:last-child{border-bottom:0}
+.q .n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#efeaff;color:var(--purple);font-weight:800;font-size:14px;margin-right:6px;vertical-align:1px}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.opt{min-height:46px;padding:8px 18px;border-radius:14px;border:3px solid #d9d3f5;background:#fff;font-weight:800;color:var(--ink)}
+.opt.on{border-color:var(--purple);background:#efeaff}
+.opt.ok{border-color:var(--green);background:#e3f8ec}.opt.bad{border-color:var(--red);background:#ffe8e8}
+.chip{min-height:46px;padding:8px 16px;border-radius:12px;border:0;background:#fff;color:var(--ink);font-weight:800;box-shadow:0 4px 0 #cfc8ef;border:2px solid #e6e0f7}
+.chip.sel{background:var(--sun);box-shadow:0 4px 0 #d1a514;border-color:#d1a514}
+.chip.used{visibility:hidden}
+.tray{display:flex;flex-wrap:wrap;gap:8px;min-height:64px;padding:10px;border-radius:16px;background:#f1edff;margin-bottom:12px}
+.tray:empty::before{content:"All placed! ✓";color:var(--muted);font-weight:800;align-self:center}
+.buckets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.bucket{min-height:150px;border:3px dashed #b9aef0;border-radius:18px;padding:10px;background:#fff;display:flex;flex-wrap:wrap;align-content:flex-start;gap:8px;text-align:left;width:100%}
+.bucket h4{width:100%;margin:0 0 4px;font-family:var(--fh);font-size:20px;color:var(--purple)}
+.bucket.hot{border-color:var(--orange);background:#fff4ea}
+.chip.ok{box-shadow:0 4px 0 #23864d;border-color:var(--green);background:#e3f8ec}.chip.bad{box-shadow:0 4px 0 #c43c40;border-color:var(--red);background:#ffe8e8}
+.slot{display:inline-flex;align-items:center;justify-content:center;min-width:92px;min-height:42px;margin:2px 4px;padding:4px 12px;border-radius:12px;border:3px dashed #b9aef0;background:#fff;font-weight:800;color:var(--purple);vertical-align:middle}
+.slot.sel{border-style:solid;border-color:var(--orange);background:#fff4ea}
+.slot.full{border-style:solid;border-color:var(--purple);background:#efeaff;color:var(--ink)}
+.slot.ok{border-color:var(--green);background:#e3f8ec}.slot.bad{border-color:var(--red);background:#ffe8e8}
+.bank{position:sticky;top:6px;z-index:5;display:flex;flex-wrap:wrap;gap:8px;padding:10px;border-radius:16px;background:#f1edff;margin-bottom:12px;box-shadow:0 4px 12px #0001}
+.mrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.mrow .left{font-weight:800;font-size:20px;min-width:80px}
+.gapin{width:128px;max-width:100%;min-height:42px;border:3px solid #d9d3f5;border-radius:10px;padding:4px 10px;margin:2px 4px;font-weight:800;color:var(--purple);background:#fff;vertical-align:middle}
+.gapin:focus{border-color:var(--purple);outline:none}
+.gapin.ok{border-color:var(--green);background:#e3f8ec}.gapin.bad{border-color:var(--red);background:#ffe8e8}
+.line{width:100%;min-height:52px;border:3px solid #d9d3f5;border-radius:12px;padding:8px 12px;margin-top:8px;color:var(--ink);background:#fff}
+.line:focus{border-color:var(--purple);outline:none}
+.line.ok{border-color:var(--green);background:#e3f8ec}.line.bad{border-color:var(--red);background:#ffe8e8}
+textarea.line{resize:vertical;min-height:70px}
+.prompt{font-weight:800;font-size:19px;color:var(--purple)}
+.fix{display:none;margin-top:6px;font-weight:800;color:#23864d;font-size:15px}
+.fix::before{content:"✓ Answer: "}
+.q.bad .fix,.chipwrap.bad .fix{display:block}
+.q.ok>.mk::after{content:" ✅"}.q.bad>.mk::after{content:" ❌"}
+.reading{background:#fff;border-left:6px solid var(--teal);border-radius:14px;padding:14px 16px;margin-bottom:14px;font-size:17px}
+.reading h4{margin:0 0 6px;font-family:var(--fh);font-size:20px;color:var(--teal)}
+.answer{display:flex;flex-wrap:wrap;gap:6px;min-height:58px;padding:8px;border-radius:14px;border:3px dashed #b9aef0;background:#fff;margin:8px 0;align-items:center}
+.answer:empty::before{content:"Tap the words below…";color:var(--muted);font-weight:700}
+.answer.ok{border-color:var(--green);background:#e3f8ec}.answer.bad{border-color:var(--red);background:#ffe8e8}
+.pool{display:flex;flex-wrap:wrap;gap:6px}
+.verbs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}.verbs span{background:var(--sun);border-radius:10px;padding:4px 12px;font-weight:800}
+.story{font-size:18px;line-height:2.4}
+.story .num{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--purple);color:#fff;font-size:13px;font-weight:800;vertical-align:2px}
+.dlg{display:grid;gap:10px}.dlg .say{display:flex;gap:10px;align-items:flex-start}
+.dlg .who{flex:none;width:72px;font-weight:800;font-family:var(--fh);font-size:18px;color:var(--teal)}
+.dlg .txt{flex:1;line-height:2.3}
+.tfrow{display:flex;gap:8px;margin-top:6px}
+.action{position:fixed;left:0;right:0;bottom:0;z-index:20;background:#140f3dee;backdrop-filter:blur(6px);padding:12px 16px calc(12px + env(safe-area-inset-bottom));display:flex;justify-content:center}
+.action .in{width:100%;max-width:760px;display:flex;align-items:center;gap:12px}
+.action .msg{flex:1;color:#fff;font-weight:800;line-height:1.25}
+.action .msg small{display:block;opacity:.75;font-weight:700}
+.donebadge{display:inline-block;background:var(--green);color:#fff;border-radius:10px;padding:2px 10px;font-weight:800;font-size:14px}
+</style>
+
+<style>
+/* overlays, reward */
+.overlay{position:fixed;inset:0;z-index:50;background:#0d0930d9;display:grid;place-items:center;padding:20px}
+.pop{max-width:420px;width:100%;text-align:center;animation:pop .35s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+.pop h2{font-size:40px;color:var(--orange)}
+.bigstars{font-size:56px;letter-spacing:6px;margin:6px 0}
+.bigstars span{display:inline-block;animation:pop .4s backwards}
+.bigstars span:nth-child(2){animation-delay:.15s}.bigstars span:nth-child(3){animation-delay:.3s}
+.bigstars .off{filter:grayscale(1);opacity:.3}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}
+.confetti i{position:absolute;top:-20px;width:10px;height:16px;border-radius:3px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+.tcard{position:relative;border-radius:26px;padding:22px;text-align:center;color:#fff;background:linear-gradient(160deg,#7b5cff,#21c7be);box-shadow:0 10px 0 #0005;overflow:hidden}
+.tcard::before{content:"";position:absolute;inset:10px;border:3px dashed #ffffff70;border-radius:20px;pointer-events:none}
+.tcard .animal{width:140px;height:140px;margin:0 auto;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:84px;box-shadow:0 6px 0 #0003}
+.tcard h2{color:#fff;font-size:34px;margin-top:12px;text-shadow:0 3px 0 #0003}
+.tcard .members{font-weight:800;font-size:18px;margin:4px 0 10px}
+.tcard .gold{position:absolute;top:14px;right:16px;font-size:44px;filter:drop-shadow(0 3px 0 #0004)}
+.tcard .msg{font-family:var(--fh);font-weight:800;font-size:22px;color:var(--sun)}
+.sw{background:#fff;color:var(--ink);border-radius:18px;padding:14px;margin-top:14px}
+.sw .k{font-weight:800;color:var(--muted)}
+.sw .v{font-family:var(--fh);font-weight:800;font-size:40px;color:var(--purple);line-height:1.1}
+.toast{position:fixed;left:50%;top:16px;transform:translateX(-50%);z-index:70;background:var(--ink);color:#fff;font-weight:800;border-radius:14px;padding:10px 18px;box-shadow:0 6px 18px #0006}
+.foot{color:#ffffffa0;text-align:center;font-size:13px;margin-top:28px}
+</style>
+
+<div class="wrap" id="app"></div>
+<div id="layer"></div>
+
+<script>
+const DATA = {"logins":{"1f8811b9685342":"3GG9oP4r42Pa3t9p9d1ODM9jnsnnM+hlnG9ZPTSQbW8On9BLbdqyED5XKKaRoDJQAIJqf7XkcMjyFKT7GTIkkrlhiKo0Fzb9tks=","132fb22b10261f":"C8kPQyOu/Rwmz8Hq93btDcGUVoh5XSSFCExjdp31V8EzT5SQtQb6PnjlvEm7DB7D4dXKCjp17U4q+SGjpmGrw2773sUPKcVHoKvbr5nkUw==","8063c301ee1ff":"HNw9VOoXExoGT5SPU4Lpbo5pxm4DBefiRldP1QgUmQ19/IhRRVzPzXZ0VuL9GViuHZQ9mjKM/+YOJiJdlHh4YiD8egzt4PtX9TkdLbkjgK/3xqivFa8yUU0jUQ==","1c48e8dc52b4a0":"k5bJ0df9NJvLYoAPz1liSv0T4ovogrd/hm1UvY7hfq2yvWRw8XuUWT0hIcjweMvaNTyAkk4E92w0lKpT0wjS9e3AFBpM0g+Mgs4KzMQcUClMNR7COVvoGtvoPg==","d0f067eedfea8":"KAWjSVGBMyhZHmU2n1BT3h2UPmXZzSj+AiGu1PQGsBESGsjgYA/C4SeLxHGK1piL9IdmLoOzWg5hIB3nd1ZWgyyyjRkf6NS/23AEVQSpvLuyKgUQ0TDA9pK4ew==","1240c47ca1331d":"G7+1cJB2yzVg2yXAhLNeWjbz+yR9gurluNPoSxw78izZFRdTeCU6yJDReQtAoMwBSbfeSJk3gGuTgFFESh8aKHVqyGogy3fLqto5/dzRXAFl/302","1264d842a8f3a0":"QaFIr56y4t0K9OKCIuNbxVOArtAe/3/uHpeoY4XG8cumrcujy+i0B7hi9G7cHEmNlO2Cz0GdnLg1iO6JM8OSdRYRouHk9wcYHqY9teWHVJ2cImpX","19154df4889d9b":"SltPkKFRFEBIGWwXmQLwVghLn4qyFLZDO5Y2AO8hYZfjc5wDJnkePRS+3p5Q4ei88t0qXLFX3jOQru6ykPqP7ZoSUkzgdAwKKiODpoY6uvTqdsGj","16fb37edc4729f":"YDod2cEqe/veDed3v3CxzYC8yuvNu+LeqK8KplJt/Y08+FeByme4qCTZPkFoTQBYtYh47EoPINPmSDZZyHY6sYFWCQgJNcd2ael0Co0ArkBa/nRBuQ==","e70fa362b3501":"RPfrH7nPgz6cE7fmA1futxINNVcckitZ+OkpTapU3eEbU3rd7+4184Nz759FPl9nGrxg7yA1bmZa9SJ7nadEoII6gSpRRyQ6aPoCINeTOzmmQYwynQ==","d0a379dbd12e2":"F/wZcIJzyBPRP/kcFofXr826g/YTlEld+FTkCu54GT5x7UvdDeKoPOJtXXkiByta0ObUvGjrN9e1sxZy6OR/JIc8wtYyGAkLPWj7C0wYhJaYEg4s1w==","13566741a1fed9":"K6N/AdTeg6eJz9gkwp3hA3yrRNQU7V1S4XyXruObs2u1C3YvTCbKz+DGLIhZs5GzHcEFkvTXbu5H14JGoUDyvuiihUUPgDaqe4JvLusn2Kmr","4c7a1edabd925":"QRl+JR6Pju9uUmNr/MfBLBB4XPsL1ZTU8HHtY6g+ZaAi08DL3BKcoMbkq+MpDxjlfEc/nHWt9HG8SBf+spYPKJa97bvWBdpwd9qt0A5P077WNAvL","11f72d72795c3c":"WoDEbsaN9QSP+ug5iyP9rFX1oyN6MUJeQ9TVf6gyvKyH3C6vcK6b+T4DFBlhE97qLiy9RZlYHYK4sJlNh3/mRKjtlPiu/BQE8/1AnI+X38Bm4MST","1ac22efd527ede":"1QQFl3tWMCkRt9ExBJSy4U5wIu7t8Skb6vV+44ngP8VIc93jaM8x4e/s44/5IZW/0QCCsInI9Fv7jQbcewqObz78k1yBIOC42hdArKe0E7jQHDkv","10db5702d634dd":"zw2wtQqGeJeUOAqutILH8BJ5v11a+JGDVVhflZ99pd0QMpjskTy9FhTmrOXeNQ3sZQz5IBlbti23OiRHD1UcKioUvIblRHvKJOLR","9ccb451c0e55b":"N9/v0xfioidKSwK9KqCs8dBtPN2o4BjZaF3FyNMjE13QEVDZl4EeGtv1PUL01zezoYflCM7UQpG2b+8AbX+JTZHgkYUCm35+qDd7YkUrPoQkcHc+2aQ=","a5dac43b258d3":"pnFU4wrK138CwIOiv0OiG+Pnso8dX0fYLN4e8sWhwWbAdx6aFSYvWUma7jukakleGL1WnAMFsFBqAmIwYvG8TPONkmkcocp4SWaUAtbh244sQ7mCmiw=","7ba93de4b2ff7":"GioJLTXdW2mPuxy+aYFyLkV3GbIsD3IKR+FMgc1VtCVYaL6AsjYxi9ofpIcjCBzuvCvyPnVWG8L4hLMl/IeO0cHTPFcGsmcTWSWXlprR+QP0TAIT4RA=","1f7d5b25b89cfb":"3tYH6bVCOTF+4+78ym9ywgeMjOoOYKsQ2Jo2Hyr+AsoVqI/+CQ60zymhAc1N3znsE8cunHBsCGnH90UXrWYeE0RHPHID4QfmeAGAmUqSVg==","1b437e4816024b":"sUM/OAzokouvrRvzhDBWTCfbpbA1GL2n2oXvgyIkdqH+F5fSDUC+B6Ml6fg1MqlStuwAjkKZhQ/BrnhqDdvvqCiBRwzN3fyjcjfttBWoSYL6+jfJCREI5vFzBQ==","1182c9985239f7":"cIP6GHOQr6+uahdtB44J5MzxW5DJwR9/I94K+ycYLxKF8SkjUEkfQZz/mjGUOYnXBGLEInummIJ2n6/SaIdJsxPwbYl7/Mbk7Jv0NelXOwolB6W7GuRexRZ0Gg==","53199bd70d14e":"yzFrxVekMGdMk2qQCvuUG0yB3SHPetD5UZt6PIbVCDH2PcU92x9ANeSPciikl27SSZSBejj/fBOs0t54MFc4NMyBwPZNxhareYn+yBASJA/gSU3aTFIqxt9n5g==","11e455ecf7b13f":"9QAQI6rKddCqV1uLxmLJb/oL9hu40Fe+NILSAw2mwCIhK2Xo77+Pz9MCisbT4OFBiT9ZMr/hHdiQ+snnVyb20S9FxEP+7iePvDDVBz4Kjjw=","1577660eb4a15d":"cWbm0IbTcFMnM2f1zB4mve9xa0iXx15XSTlh5t7X7/p7dBFk+khfHwjKyURaadWe/BrALewVM3fSBKyN7eVWKCtJFdm7HtasEUpStSBaTziQ6JXv1WeG","7fc3da7cbd149":"/8IhG//ZSCuNElsG2A2lob2ziknzuPPUN/pKDiUow/3t5B+DVGKka0/qP3w6Vljb6qjnomqOQ5JxGxAxWbhSG6qbzz+MrpI/gYk10Z6vfvpmrD5JFfW6","c045338de134":"hAAN0nNhvfg7kTscqq8AGcFXBDyoyUic+9cJhbhu/6IcWk4wlf7iCRQmlnhhqRGlVH0tkORPaRL3gAigJ+upuMTJ0HNkdw7/x4suBZraEHfArVhALY9b","1ab66a03f5bbe2":"NGDP3hwVLwjopdRi2D/xhHYHx9XmB2nPovtVIVgpFdd3x1lXC1fSEuJEh+DDbrh7eP71hF3sHIqCk/iVAG1GMVFYOGTfmhjg0KY3Bdgk+ZmDVLtB8g==","b3e707a7006":"zd8Hg6GIAWL1yt8TnCFdkLYwc5dYO5mI34ozhYy5B2zwdb5L/YxEtH+IsMFUbXsGikftvD+j6CidAR1vj6WMUquzLLCqgAcc5Wv8WLYILdiY4GKVww==","1b5e1789192bf0":"VYw9tNNA1YNfBZwBi9IsGriiT2jAi8DPCiMjhY+oVgkH8i1QuFnIBieHvY6Eh/65OyZl5XbU9N9GVOzIOj+bxklop1SqlQqnWgXei06LUQB7na91ag==","e2e8db7db54c4":"8h3tCGA6uVxmOu+gh6FwmOle3k1qryg7APNN4YlVomD2sa01kuyLSOs4hIFXYQxW46jaRz4BsKan0AAASkEVuJrE2Jkyu7XOIf9wjX3dv9Dz5uMYOw==","130bff0e74a8e4":"efVkHQqzb2GpEnQQDci1cGC6oKM7C43zrNvGf9fJrKJ9HCuW6w+5p5oy8hueVf+GOorVGRmQ3AHg/48QMGquAUo/e4cteE9ijHQBCXeT6qgNmcCw6A==","11f3dafed4bc7b":"wvdC2vnSnDj/917sosV064EfeNNWFxRm8bRTzJky3nA2imuxHLJOKZPCweKNkIQASk9MHbEQpWezZJ7Ua0JC4DyQmWB9ppEL7B9f8uQPNk2LV0Ntgw==","16f363959c3f6a":"LRpNS0wSg8v0ZIbbmfP601IwvvhMAdmDxlsagpT/OtJqUpbvtopWgpHF15fBrnxGhMnR1pQmzqCDJFzReV1xT2WJ4/BYM9o69vevtscOtUM=","8ab139bae887e":"hLkGkZO9vdC0wOVSYbYYVFwlBwa7wgINGd8mv2CdUgIB5AgH8fiW3IgF4fPzfIjA09yXcDjzh72iU6f2zJ/UPUxcKMg7hjO5Wv9cY5oh2Om9pwX7sK0JhA==","8c40893877fa8":"9xZyz8A0aHUdjScsV7nn/bEHh+NLF5D9NPu6bmqhtFIhTTtkQSwgV16JlfIPl9L+d4PIzuYlSK/vFHk7Uxt6Q7WhBKQT4/xqSQuIG1+nQzOlzLiAb65hKA==","b14575bf1f9e8":"NMmAUvhIoLG+Zz58Xj1C5mjOEhJUf+tKmK0+7Y4fh14km0CM050zxYj5g2AfD0ZnnfoHNRdA+C3/9krLDW/lmMA1HwDpCUNhyZ4Vm5MZF0r0rcqqD9wOVQ==","21dcf72e41c90":"iOL42eEZDcebozx2CW7+aORf3vWhYN2xHk/HZBftetgarwAyInLDpLl3sShgXFm6nefNi8s71m5peli3MN0LOU/VhGjU3RniqCjsMWYLy1TV0q8cDdIE7A==","9de9398088977":"5Q+uKonOw/NaGTAdx3Hwf2K0u4cAKmG/kpiOWPV1BDAT/Nlexc8Y4VBu6Bi2CfHyqzcppg/6e6KpRvLKvX3kOpB1rdtMBuqGD3g/NXoCqbYXn+47Fh+oGQ==","1ec0d2a8faf8b9":"z0OdLFHoYVWnBO8r785HLjGGZr3ae85EvtGuj4fp1ufEdHL0pXfDriEs3ps/VdIjOpLlvIFkSHeGjPWjs9xp9z0aE4FxofnBos2pjDJ4ZeE+8q0YVWqeqA==","152263a08e6de3":"Qp93CTDxgR7k6DYQzN2+bTzM3uvyoipcAJI91lnifWwignbmKifU+M6gRLT9lx9YVBZiT6aoeH9V+1QHbMfHTOjPWxIPBrrDtPgd4GohtcE4v6esZv4=","bf3814e17b5b1":"+P6MGu56vbRF0ahnmP+WD+xiRHMUMB839qefx8zP1MB0Wm+v1hNZQUJUYMmyVlhPBNPsxs+vkH6web3gCtpaT4eTa4APlq7TrL8M78moG84v/YBl7nY=","927d208c11b34":"WIjWrQFS+itngLOYJaae/obi+6zJjmESqySJekXMxKPcCbXISQBHa99TcweCXFUi3DDmPDTtR2RWPO+e36rZq1xnWVsyCBX2Xhissx7pXd+AdGxi5y8=","44f25e86bbcb7":"8oqVwbBbdyIfoUoD5r1uINqKSODzXXzYJLkHfpx+FM6HIbP9lRb6JLrpaUDRoMf6ETx89onl2doGDrfusBa+8TnkqTibiP6EJww2D363yok3","8c288d359a1fe":"9gASV6NC8dU3AEYnFdCfcuByI/ZHsCXY1zf5tHCyR9nKHT7YUhlkipgGyaKRIIQN6h4BK2UljLa1Qv0POvu23CJ37dQvqeVt2PvLcOAXotzhTWG+Ls/HBXE=","1f16e298ff0d03":"qjXHpezvmmfl/35p7zZbPvqk+ManQaq3ER1GleIwz1ilnCMhKl/f7ScJGfMp65G/Z6x59rwRD6Hh6c223cQuTQck5amRxUmoZ5gGQnCu8eb324sRDisLe4U=","e6ec686669ce1":"LpZgtbFxalBUa4RiFmixLskyGzFnGwKG9uCXG9yz90mUtvAqh6blJJOFJ5sqbFqfojBqBX3Ea3O/nbqsy2wvQBx4oZDVI1P22ZV/6VVisCVAOTnsL65NNTo=","19a4abaf1a3943":"KE2ZGzWUJ0HZfEVkB1MLDlinapL+u+VD6WBUbAJxX6pmMO6Ul/gFepxGlahpX8YhGAJR5kgJMdR1M4HWpNJ4Gz71QOhTzx+qLw8TneBLoLA0P/oX","e1898c0845817":"8svVsxgMdjr+RdDbXEUCRcs0sqgp4jagHj2x3AlxqRS3OJ3jLP78P6IoG8gWuUjj4RrRs4kL9OcnK07XX8YTcvEIlV8DqFBllrBXXMvESPZ3ueJgG+s=","57cf8ad8bdc55":"BslaDn4wPr4TZeaEoy9EOdZkypTi8Ms+1xdxJQPDgxoxNzJc9FyiYRU7oxX54XDRf7kwTa/hgGafvSFF1T+RnK+QJisRoB9ighOd75sMPOWoy9TGKhc=","9f97be9478f7e":"/Z+Th2z6tfWmgehm6pCADtDGhWcbmIfCOtHsxOGZHDDIQhYe9fRny4nUEgJCciXG2TbFWij51dyTvppA4QSaQhxImuhoFltUeBNqomIg/2HxOJtUijY=","a17e7916da88a":"MtUPEOqg4evb5Uu+dLNB+JKtk8eXPDfrK7+xoNxU8uwraN+OwZ4ljP1iWICTqMhU5RJxYO5t6IvinuhO88OfOzHsUWHkiU8gCTMl5nOuew==","16a94d6188796d":"qcg3EA8tXybuy7I6H5iSPkzvPbyRa4jXCsU1f+EmV2VJ7Dhbn6S7HGULCWNb6JnGOHxFeQBWdwiVYXsZ0weigjFKD9XdcvxeyvRgViVYV8eg","2c1ab44a5b4b3":"3QglnPOa6H9IJyGDI0yIs4wBXn5OWce8gFTuRAwnT5LuVQOKpp/naF4sSl34+oL8S+M/p0uBQ+ILgDpaNFCBEutLTTvi3Vvp8q92n/vaId2c3Vw=","105d1427418e4d":"3RVrl5MJ6zZgI205QlSg4SapiyuyrEz+X5h0pdEsZPGX4mr1UfcgoE1kUdZgL8ysw5EQ03NTSo4oXQuXcG+FokEvwX7Iro/E3q2s9q8gPqAYZ/A=","1efb4daea083f2":"QrVxcFbJBthsi7R4/bLfw2MBlVibxJgQYoD6O8ZqD5GNAscby/yDIv7BcD8Y8RrBpoIdVC14sxfHoIyoGWGQBq0ZbmmYI4v4UH6BbCMPcMIy7GU=","18910486827a04":"g5edkJoN8SdrpiiFipncffr9pK+6c2/uxifI4dc/mRHrj7edLB1pnp/MtmB2dtHc4ITWv6f//51FzyjLYwdp2x0sa9rjXluuglyDCGcE277x","1b54657d2a2ae6":"IuaP8WG6VxGb1yQD49JagK9GJ1jrlHegRW5Pz9BJm6CPrIvQnXuUuD4CoarpJtSBNBF2ynZgvpwUf6ybI8eqGALLc4Ngqpp+yapC5JNpFUtS","14696c722c5d4c":"oqR+FckGJJHatwf+ruSt8GfxKmrzv9T0JdH5yXts0MRVxYQfx2arclX4OHT/zwX+Kj7DPeqBCsGyDjkvCVYRQi2qCLo9f6hDveX6z9k=","18f02b7e4707ba":"ipYmTy5qLf5ZoVN9WfXBzMK20uXtk7zwhpctVttS8lAv+8omLzCKDtis7kumvdoeoVjlJIfYsD9BEaMFJ5/sirQBI8VFFPTgljx/F7Y406rDyxay","140f00f35bdcb8":"25FcRA/+X0LpiOLYcA94T1WTQl6dGVpkJh1Ogwn35q85y0axSoRYw8jfKUWrtEtuv87n6ny/ZMobDXXYpxM2p4jCGNl9gktAi8B1GIrYU40SYUyyLpiGTVE=","1935611976fba0":"jWBzsvNLCWij+G9ehDnDsGMegNwsFidpomVC8jkEs29nb/ezGg6PF0arRkKrFAMv554r6Kqh7BBDZh0ewadpA0AkvqyI4AJFJyV+5X1LY3D0H39sAigAYS8=","48cb9ca8556b5":"lvA9a8bdcd5ZLmQlauoYCyNH+FdDtUPuws0aWU7y9SAbDsS5tCw9x7exV13g5L2yLBJ4RLvnZiRy4zmW6euJ4nei5PBrG75Z6L+kSmeA2yIfwF8FxRvsRKo=","ace081121f33f":"PVkY5tFCzJYd3qrvJnf4LfII+/p/PmjovieMDD8lveNcZd26Ic6Q57owSDmrEoe8rFXpv+NTdz/xhsfIhbtQmFibNxzsYwAjSU7nW665n9me1cBo5qHbeQ==","1377790db48279":"gF3BDH5Igpe7oiYKl+QLhN0vRdq9aLAfTAMQUrJ0RM3dsYa0pESg03CUMjfbGc4XoyT2nUOuFLMlUStb/6SoHbXkz19U0UCGx7Cga/9MccXz0/w4t8nlFA==","cf7aecb038eeb":"RrhRqh9atY/+GDYQoWeRWRcNG21n1X4Bn5CE/5BRxK1eh/EeLHPOsHCTNNAMAH7C08pBaGa2jiZ6cgS4+nBqSPzkbasr7NARzhc08bI+0VLnKM4HvqbQAA==","13f4b4ceeddb6b":"ceb8XtmTQBomJS3h6szwAlAlRdCGcH/q57L289UipFhMN6RYNjouov5mA1IfelQOzVGVuv6eVxuGqiYtQbYRhGmQcVSn0DhrN8B/Q2S5pBdgIC96dz8OoQ==","8dad61912167d":"I1FcJOZj9iCvYCXvf8IFotbi8k+hoCOhVPXr8awbeCvJwQUxuS6n8L8fl+qLizznZvR1Y/40jIV6/RnDrhWfT2b9fVMLSV0m0SDDv30ayU0Usi9hXKCNnA==","17185d0dc94ebc":"OlWTACCa1eSTh1J2EtjqahNlxRce8NfM3c15cat3DbQvcI2FJgik4igLcjhD5JpHKbQJkdbxtFRluyaWqECkTxs99X7LxAGBmA1MFB9NWSH7d+kDw2yJRg==","190abf7ed9291d":"1awCqvzCNLs/9fD2hLxpYw4MpG1eW+DGEZ09p/Ir+PBh70jFH/pVZQNbJF50hBVZ2jwtlEpqK4fwIM30qZ+MlxmVQN7tuxtyByVqKDPKZaBOejLduyyB","1ef84dcd534e2e":"kcGznLZjM7lRZs4FH/kOQxg3z8FqJeHznCuJimx9guuNl7JRyYLKZqNl50IOTXZxKCFNd7bXUw/xD2T93hEQ1U2szu5xKMBWmXA4cdXMgGzgrtPf","5552fea65c9f":"wWac0Zqlp6DWrIXkBvoig+AjA53DOckKoNxeo9k7rQkVBdjtYCG1c7YcKNbd4pV+YOH0u1vyie4pEvmnvWa9gJneG8II6bVyV1pVVK7s95RHDXsH","1199340e4f1785":"utpmqsW/5qODTmg0cSZabFVLVz/FUtNCAGOs9TNR9BbioH8lj/vyer5UNqYrzXatamCRtWdD63Q4nYwvuwlA1rzw41ijjNCscrRvMVF5bB4UjMrp","aac7feb1e1a40":"awebJ4T+ICYmAj+xCN/PgKi11zqxL4tc13xDzIlKPYxZgBMKAVwgUPumXlIGR8jx8xuiJ4JyT3V5gjkyJPQ0Oggcf/esP131iXCMDLbnfImP8aM=","1a496bd928ba40":"VhZHO5Zrci/8zijDYuGFCO7PViKIQjH599CoLP0vsEvTxxGBwErfR7uOQMQaqhJzZ0+ZluwgUWKtf5ti/WgdptLid3nyw0zwIZCRxjh2rRbgK7Isfk1Z","1237ee40e637bb":"4eV/Gc6pU1+lYg6IF0C3Qp0yA/vW/HFgLa3QA0b0SZTiU4663Bebw4qzu+um1+YYrlWHM6BGtZBldq93X0tA+TZ66fsoPNcHYmD+MFdzKYDHE6iQpVzl","1d11eab7f764ce":"H7qyTN/53Y/VNnJv4OlzZzFNpjFaqvHM45rnk08+PT5QeIxAyaXaD2AgAYlhmEw1WLRKwE8UkhttBem89VooE/yLSb58fEtwYqEgg+8GbKanizr95l6C","1252c675db56a9":"a5V5D3ujXOAhJ9mAkj5cwywad4d0YyAky2/mbu0GiECqWJaZblpYIdikGbt3oera3CBKr1omZQHxbA1WB6p6XG9aV2IOQehH4v6sNsL8WqVV","a903943fda34c":"pRN3dimBH/QNCGpbgGLlXt8TkJpv2f7VT3YxiRxGvM9KZAdVp3fY13Hju3IEP9ZaWbi+kGWCN74v/tUdPaSlM8XS2zQPAVvWShP1ObvA92xnrTMGIBscyA==","9aef3f17dcdd4":"HCYm1MBrgxgsc1XECPNb3QEEXMGf6L6I1jCfF2rgRrlmLG4TBH2Gz9/8K+U/BIiCjsSctKtaK3nV7nXz58JBxmfhSTuT4v3ADN+nNxWnUUJ7sGYsXgxdDA==","9b53b9f04a169":"gRJgwWDcFgWJhaz1mGbsEEC9vnwKNwQ9b0mYsMeXFakRDO1bs32UuZt891t84fPxeNUiksV8Pkrn1V0S05glRVMKp0AfMBTPqZpr+hHb0eyg0MzMoA0PTQ==","8b56301b386dd":"pxHOtxPnc4a/GvMhbFemqoM4E2S2Znl45qSQTO5+Rk5hgcJUSivxexBsmbq2Sh1l6pDzoLMu0J15aWhwPwXuH9AQMFpO+kxsx9W216iMjHLOObeahwIRSRM=","1aeaaf7d07143c":"VP9UcqBj0qRpx7aR413JSxtvRC1jcLbZp8HKBZB5kmdMQ4iUHGxsYygXasADDsCB4QUY8d8Ec2dLGQuMIgXJYAbAOAmr3B7cr0ivauDo+iKfwmHb2ktzZeU=","16b3df987a90ff":"h9U7uhTHr00pw7P2x0s5SFAHo4mr5tDvU6ZIxvBpmEhnr7ugUOOGT55oQB4JGgKIlyiwAmU5ZEdRh/UNItbiqZnrr+zxw8j/R7khg2e2UXFbQN7loj9pGIk=","1feade32178f14":"wH78ji90s8HpsAgoat3Sz+5NIWcC06jHvUuQEz7Eypwd9HJSuCfmA4PGme8ifM8V/s7WSL1UcE0AFO8c9Hy03zTGqzuWQ+Q3Dar0RjxG","13aaba11fe0ee3":"v030pMG2jw3IOuK7mBaQxl2EvqvmNgcV1uP6RZgJI59fb3u23GLEFkjtc0a8VuajOUtek7KBJF/bVaKcCWXLDHe1CChtvAhp+J5FP+wHCUV+qwAtXJ6w","10a29d5e2daa4d":"J4gT78V5vUVRygTFemgAWIYs9FcaUluW8lUKVP3wQHUvuLKv7WcL7q5iBMKX9GgTI/diIc2zyQOB105pR812H6//fEHulnq5n4vI31fN4xDjGuCvvPgt","1b41293f1ce53f":"HClj4QeHCwM+5+5ykR7IkPJECcOTF/ZvbOintjYQx1o6CvAPdZMhBD99Rq8ol8aB1i9oqsEU4MS6zhb89apWBHgkFesNbnbaiRLGxqbaf1FNJ2yBGpzn","14d961e7e041cc":"0rC0ew1LL6aE9KMWi1gYXPIwP7Fc4rrNbIx7d1zTFduuzjZSSB1zTwAj4A8hxjvSvoy2rAOHzP7jDmExtxII+nvkHGlg7lUw9VUKcXpbt68fEWoGTfFU54OP","159ed76ab06d71":"ezLLY8RXu9diugpYwn/jlM9IIebnktpLOmB0brmxe4+ojP/gFuDeFTswRCfx6LwUFpMaNPUp2dOw0qb3SvJlFsnSCEEUfF47aqg5Lr8wREJaAkVVPwHZiyh5","fbec89d39b9b8":"Sgxz0CYmYawajMDj0m/ova3a+k/pqI2i+kWgLQfcv12MBpkDRuKLt91AoMwlbyP7QVbVBw2N1nxFiet8MQUK0ZN1+PaRZrv1IIc/Uur2DJbv2H29qcsayUcE","ffb39f3b4032":"3ecNxY38dxaE/t567y1jr/qhv34vPy9SSlo+Q3ocWC8lukQ1MrbUcpJBKLLb0jPv4D3s1urr0tTU5VfQ/pzSMraL65ykJ7H3fqnD6bU=","438014f7558b":"mAukSqmUYjiZpT6Q4YaQHgPFny2tpE9TpbzmpzGrNQkDDgsu55zZkdO/bujpNWraya3BWsFl1F0i9Quy4BFhKkw4X6Gsx6G0l+evZdZWt93IFE4Spg==","114a7cfa175ceb":"YJUrzCCljlwRhAMBwOwnI9z6/aA84RnqZYVVhu6YaBhUL+OJowS/om6UyAbC33dzp2aM4II/QeMFeFHBsqHaHaRxLhaFvv7s9oovkZzKcA==","26bf227572b15":"8hUENbRjQ4qJhIPmNAJ8FFmdGijcrM/ITl1xGB+xaLzACloa5CXfKmuutdn/LjuiSyKaEVg9T3xllpSA3ZXKi3Swgr9Rh/NVXipBVfyShQ==","12715c118f53a1":"gM87KfeEHC/t0TSG+lPFb9uuMlcpZMMPQ21Yz1sokMWkWJ8Du5BFBVKxRA10n4g18iPMNesQkZJPIDB9eHVLxyDH5xB9Ff9XaPuiAXvbjIDhJ1H6btN7dA==","fceb1a444d318":"/Sdj960EyCl+W/Id64ij8+7o3SoKWZdgS9Oggg5FnO43KIG477Yd/0yZjmmeZQPkWvxWz5uBn141pN3fFu3/6fxCKGBynLfybS+DO9kYIYzOGWPXOWex","cae1598525389":"v6GNd4Y99mtNi87t7kDC3d2/jT6T+Th+b9UZAnyPQL15NatPdPvKe61cvLRqYybfwJwRP6szRCa7GEWWB9Zc6x73+UUv84UMODaJLiZRAv05Qa2HpjEV","a408ecd055953":"iE13drd3F2EsoQZQMdxeZOvzyR4ZWgczxBmCNrBu/4b3eF8jbhK5N2y8rvLc1p2Ng7pYHcjpIU4d6+n+DAhn9YorX+RrkwuBDjD0jFPgjBbLZ8C2/9XT","13bf4d2c09508d":"QAx3jQ5B39oarVJj+3Pq7VJiLDPgS1jRdiHZF+FH1vzDcGLB4KJ7M2esHv/hBlWCFj2WsIMLtmdlft21fb0nVZJRbbYfnm6IOLF/VaZnGr9e3vkcRw==","12ae42e3d54f4e":"CPDQ3w1qAX3aCpq/uHuOs2JLH8Nqjy9QJGFoFiPEqHxUmr1a0rnSopdN8ctyHbtfnYA2htIWI90ELKo8tYKY2Oh0PRkaOIIa+xDFouoT/8YqVNiJWw==","14ea50618fa644":"EeUGaWK0RdD3ODod0AXLB3jRIuU6IIARU8JhlM6nRQL3hsUF+9Hbah2Od/WxyBCF0ZN3yhO6hXDphSmFwmLleic4s0SR12Iuox+7KoJ8mSj2F0QhXA==","1a8b37bd96d1f3":"6zG9Bo3ybnkjcKAVg+rDhilXyu5/J047iViWnkkpVBNsSLsoDlzi9XvXJiypyU44Zi1QidvP9BwScgwGWFutZgrNtWMS6+CK1Y1bFaY1KctG5GMXCqeQvnHOOOxfZQ==","1d29435b3da2fd":"udFgUHse+PQx38oNimSB174Ad5e0X/4pW+cx1uSinjaR+s7BXUbwbhd2B0EvInpxwYBq0qE6GucgTP0rnZY7UdqMzhmSmtc8LgodSExj18UYF7Z8gG4OFlg+lk+PiRGZ00xJjkk="},"teams":{"5A-0":[{"h":"312aaa36ab998","x":"vqvBNGbYglZoRsglPbO0jQSyCtyO2jJV6cBZN3A2eqz4AxhFdLO8P7LJWqs5qMxuHvv3igybP39GNJPvEiE+/uK5T8b46IwXdT0FXaXF8WFnLr3dYEsNWf4LHFoZ+EfmdP2s++qzXhUtRdX+sYZEmys/IraSMw=="},{"h":"bd42ce9094147","x":"6NWduCEGF20T59SwXbEBLxwhEELHaj4YOQ8GHgs1dlz+STpiryaOwMkaLax8+BfsJlrRM0xRUfO0uiJAtkO2Y9dwkQ3zON50VKS42CcwL+wQexWFvL/AIr+IOUpI44SKH9gvw/ZpVrH9sqUblDrNC4mLrfT6qA=="}],"5A-1":[{"h":"169364e135c9bb","x":"6v7fZQZCCZwCV241gQPfOW0Ctx+rEuJ9xRrgZZ7+CdH5sEf9/RNZ9hKSikYyRb7gDFnUp9cN2/+ZgHQ7F2BB2QU8vpyPLXKG5fmRAOEI4MlN1FqijDuaSeiKlfZJ65VAXZOR9+kkcyFaD29JqAedONndjHx/ujh1PxSCaRgHHOe+mRb8zHSB5jjeMa+QHg=="},{"h":"164b0733513717","x":"byyJYBX5NA4K9NjtxZKjZ0cx0F3w9zGIvgOHehRnyXEBb3+aTB9UKzIB90Fo4wrBXLwu1vJ8kwkqvD6G12qr+sGPakV3Qe8d+9KwSHATN6sorjw9a6cB6FYGShyOXSBKDOi37hMKHk1voQtrCXwW3RtUYuUZHZXvdgSgo0fHDhv5pW0ut3jpLaqCl06y4w=="}],"5A-2":[{"h":"5195e1d3dccc6","x":"QOVj+gN737kcsNKP+axTYENZNA9wP3Ssnb4Edy9xPiJ8q/nP31L0zMJAUiFcRHvRbjgZ1Cq0fxaull9CDz3AcplNS+qdh25F3T5S/WX4H5P9WOOORKcLeKXbf856GYu0GS5Y/i/1B0Q03+1JmzpjgMB1ssbg/Mq+aItyyA5J"},{"h":"1b369a6ae2e1de","x":"QuH2zNysmqMmvs6/VyZUj/O7LMBjxdvFeubjxIlXpFiSbRbesQdz6EKl1dqBSeBNaDJz4r9ro6dwoSshwtrICT1V8fCyHk8WFM/VIO2QE/UbVhjlg3zb4bdKiQPeLLZs4BqpFPfwLABGrMew00IC08hWo6bH7BTeeAKFJSf+"}],"5A-3":[{"h":"12bcd580c0e508","x":"A4KbYGVH03u+mDZ4AfUb3rN/80F8QHal9LlO5nDNcUIUYppdJVJ7fKw8aG09r9FE5/MYpeS6/s7UZ68P0ejYkvNMMQ8xbLxRJRQLU6sIsJNFOCnJEdmdh8fsvNJ/ovBWM/ELnQRyxYDYfc3O7hABw+sJ7Tjr2Z+P"},{"h":"1bd3862c63db45","x":"ntBDQbUtyNTrSJd9B03fF1qyRZMB/qVDuoTAmvXHZ7HiIzAa8KFa8C+PtfsYeD13R1lbBCei6tV3yW6XtM6A0akvFa4GlBQI/YvqxCCF826zeo6Ntr7aYuZWxEzRHHwbIvtTqa2AbO9U5aU1BVR6yGj52VPH9EeT"}],"5A-4":[{"h":"1bb62c54db6c37","x":"XYZHrPc3Nuvp9j9Pn8HfQS/NUYN5l3LHPM+s9qdUqJJ2ZmJV4hbxtvrp2uzlo5oq/FEztbH3S8W5iIrdjeAIbq82LQH3hPHtr046oP9wrVqQlngjJDb6E5kG5a2aPgCKpcSYc4aXGdeV105+s3pWHwZTJySnj6RR1X9TJVCCk+svOaE="},{"h":"132073a9c53fc0","x":"SHBYNj9DVtrao9I+iE4PYLjBHhpQj7n2E44wcjgSiZgPzfBYf6Q9GCiVtu/hqifsvG24Bz+CnNE7pWMm5d2CEEPHHHOtmvbTPCvuIPRur7NGpS5y42y+0iY6DdFE9RSMLF+jZPZ8vujhtlucWzfQhGnEC2nhVxncfB9FxgEHqZQwM1E="}],"5A-5":[{"h":"1d257ba4e311cf","x":"Eomh554p8UyMRhqjDur3Tea2RFgLGzPM1GytxSBhbJH9/Kh5F/MUt297TjMyasmD33du1m+1rCRu6ZdM2fdoJDpbGZcsHV78MUFWd9yobzOYxLdDfNJOli/0nG5l9TX6T5EUJG1S9uqyTwu7WaLvWA4P532Ou7NGW8ThjA+SR9kry3o32/M="},{"h":"eec277dafb808","x":"P1+8YGOIiN7Qu3nuNK3HO6lQ6mzQHM0JEBjeI14E0gDg1V7Ue+A1NpgaRsE47Uj57IPZLYR/qC8k9QJS3nTzsRBYtPCPlhshnVM+dys+qb+LpyFt8PUd664ULTVxR27QEmmR8rQDt8Y36xK59KQFprwguN/I7gra9FORRDtiOgZHzW7bcOU="}],"5A-6":[{"h":"13cc2d38ae697c","x":"w1n3m/GL6DOzXVjL+tWLeKPWqozs5+XY6rnHUTsRImUqi6gjLnGNUvXKPGzUZ8T7nLr+Bp+UsXEEu1SeIS+Mhrp4949BEHCh72QfzeHMEcZzRQnJj7URmrtogWUr4cTBm8a1apZruDk1oT9pRvFszH6A3yvX7ZJnmR+JbKgP5pER"},{"h":"158fe8874b16d5","x":"tAH/Jol67gPcnYvO37aBl5tJrBFSfhAZ6FTrvYWvpEEd/4OHUMeEzMXOZcWX50RXFYrWs+Ckz+Y+95WyzAGmQeIBKsKaxb28g5peWGJvNj8bi0FdKu+jEY82FBdzNWjzYvaFykaxkJ4HABO1Ztr07RmX3PS0GkVbZUWpyTDm8sqt"}],"5A-7":[{"h":"1689e4a8905b37","x":"Lw1i0hyT0JJu3ClEO888yQHwpNlZLfiBpGWbZAMkT4GvcicXOV3WRwWeUY0nfS/bVk0TNf8VngVDym9XmGzHqzqi4IEDUxNNZMA+354MpPmh4Ca8e0QF4il3kwlMj+3fTqSuaKKZJp8KTPDnQUhWVO2/ORXILxbk5G6Mu1Zwkg=="},{"h":"bbeea3cb98ab5","x":"gBCupbTH6Si41d7Iiryp6SZqoV5F0aSbNc1u4CqVKglJ1o87v9xIKDnl9++48AqbglNIxtc7sK/BrGEoOhZTbXZdcgD4yKivxPBSe60pc8TfUXNj8kuN7gwUJxuBjESzdPzxAH0dOeF7PxJr50F+W8MBBgV7zKYCACQ5KR+E3A=="}],"5A-8":[{"h":"4c13bbd0101e1","x":"42Wh8sXX1M6xiM+y6S7IFy4DthqANz4ZVMICyEoI7rYyblfIei/ghJPAoNIveeXzfDHSmbmy9idv4t6dcN1EOR7aD0xaOvEbFepcWiUJM4zR5by8oEUQIUEHRmAk3SgSB98KotDlj/YI9as0f6PxUpawhNDI8j2C1jeb+IbaqFW9HFAz1zGQ4g=="},{"h":"1ddd83269b8008","x":"FWK9wwLxyiyGdGIHTp7/jq+XGfa6MhDcCUgd7LLIO5t3zW8v1xQF2oUqoz+2GgK0vc1N9yxmHAxKP6bA7BIELnu3Hza2RWikxD53blf3Lb9uXPE820C6fBUP8VPkipeibEaA9TJ1dXQtsebiYqaAaaELOH/Cjf+Ma2w0DvCqR36o4GlS3O8svA=="}],"5A-9":[{"h":"1d99764d4d651b","x":"TZYKtrO1/9gTgOLI1d8jpecFIxjMGgBqOlR+y3Hyz21qzqGfoTjdmq9qRdyhy6slpUNct6nFD5YAY+uXaDeVGViLrs4lsPCC8UTvb6HLMT1VY1LYZ4C5fyApQjXK346CTXd8VcGQZr6XxFXlsUfXlZG5UmcEnb1uD1Blc8NQCkolJAI="},{"h":"1306e5d491681c","x":"t/PqEa7G/5SPNzi7C4N/JO60S2B6X2J7ED2IHxP8Ijk9QLtFCDedStYVZdel86DzbuGsNALOqefgS+iOY+mPweO4/1vrGQACckREB9im7VXOjDrzG2XO7hdRP/Iq4853oVClEuJgyaiUAOOspgGghW2waTlxUt888AsX3SwO7Q9vvCA="}],"5A-10":[{"h":"18e199344c10fd","x":"O+xu2yvc8l0dX0vkc+K5uH9S+v9na5AbvEzzO7jvNSm+U0BDWXO4QdDAkTF6rKCW/JvSmiqqIadg/7DMVLCgCoY+KV9Adq/bPFTYjII0QSexvHMkxrKTnNKM6gqllsxcN3dd989DiL6SViEa1DsfHfhD+Poyho2hkwKJybeUKQTHx13u"},{"h":"53660faa0eef3","x":"KKeFtzcvXUkDNgDcbLx9uF4XhADBdsCzDtjKhomzanbGVy8wfjh6xwLJDNfuyaWzIGlsOwoTM+0nHjQbcG5p28c/l4HBstPE3W5sHpENmx1tHNA3JbLUt61uiP1FkocJqgQh+MeWH70Bzhp4ktM0CHd1h8HYWqVV/rKpkVoeIH9RSGmd"}],"5A-11":[{"h":"1a797bdedf1456","x":"zasIEoH1dEi6C3YJQ2Lxc1RPZyrFZ7xPx/qO3yKNqZcZ+/2zSbAkmTVfvmXhDrrRkRAgM+53kgqooBU1hP4Mm012EaoLlEuETekvodLhs5ITd1J0Mk6F/scSrXrVoxLXCnyBsAPbxuLULr7EYDaGr40KGYtCiOWNfOCydLmrPmGEgGZtetBVr7OAvbuP3h/lGw=="},{"h":"9952c82463134","x":"ZRFyKsZenLiG17BLTcFrRTUuh4BKeSpDY72paLWSlYVxrDDF6FzbdP3GgFsrYFMBgNP16m653F+I8t5AALANjVvTwpASuRc2grPaQlc+TeE+DFYwsNJ78loCVEldnEbjEBuxJY7rDQCJMiBCYOWINcyVHvavt/+vplU5uJ45WvAAQ6UkN5Drkii0KH3N0RCKmg=="},{"h":"167429e40f0990","x":"/Tfdb69fGbrBCJOdA/8X27IkzHXxKRr5tBrhk97GU8Zohrt0I5iVfkRLRESHIKfL/6YKBYlG0fwCNZdWzzKIhgjNpw6Wg3C6btiM/yP7FYafvCed/nHe8io7JJKW8wMDmgVy99r1lSYKIX0NaSIoyWJsOIbvFPwcMiXqxpUO/jXaU7+pYjEEtcYYSgTLa9EsIQ=="}],"5B-0":[{"h":"7c64510c6bbd8","x":"7Kbsj8cs94Fl3kz3lEdiVx2W5yykeD/p5oDFvAnNujK23YUTYH/NuNq/RdNS4VkqQLbfwbHV90r99rbbvi5VUkFDmEtUSORBTS8+VGoEEwjHZu0fhBr0pjPRY/2NFm+uSR8iUrlOf6xpBuEi1zvWKj3ytVFxo4lJZCNI"},{"h":"1b1f1125a306dc","x":"aSh3dAoVVwyDvbylj0NpzcFCFx+pg+3+q3AgveOLur/MEkyCLmS95nwVtYq3KoEBFYX2xGBCoFIVDcrR2X7QDjUQiVbF4d/a3h2PVd3qPw9bXzYzH3xMJmPiLyRWBgk0XYbpUQ4/AgUt3ZpGjZehfZIiiDYWiS/8DASV"}],"5B-1":[{"h":"1cd6be86e4dc08","x":"ogIiFnL/bPMi2qW+S8SZF/MWyDrBqlGQCyLvNvEKN1BFQzIpYO7z2PsHMgECZ0dD1Yju3GN4rbpHWLu+oL1stbDmG6MjaG2UbA+0XDqmJ1a2jN0leJuIlek4RzFYI3d6blQOJ+DC2F431riKgmNx3voJu8az+u1uGeI="},{"h":"142ce090931685","x":"quz7kFJsWAiHldwaXiiY6foivCiFDZP6iEg4aqhKnjR8KhAlxbzI1AS1vbgzaLxzUZk/5x4SOfeVUHKhzkIpi56Z2hnmEwFm1FBBDfaYwDvqf0ifyFAbD9qmeUwgs7yu9ikuUc0q/n8FQ05Tg3FbZuqKRvKSmwhk6Wo="}],"5B-2":[{"h":"1ac882a387434f","x":"wbS/dZpzhE9RLrcZCGQKUdFrqg1SwSS94glOHzkFqbnalltIWjd5Dn0N7YZkV1sLyKf8pkNstU2/sV/bYhJZJjhOKCzKCCGzlzdmSPAl9sTD8ZpDl5APXxCaVuYPLT/ILNyjrf+3V6ZY7Z728N7rygXujQUyUovtiZz98YLtLIXq+jWVhs9Wf1Wl3vJb7sE="},{"h":"16ce53c36e6cce","x":"LGbhW4GUsuh+q1owgbtWYliB2LbYuS39STy+gtk0XJLcqHZHJvKLtgo0zh18x8aZV8oNRIOphh5Rw01RWVS59ajO0weY/UGs7Rq2jS2kJTRU2y0gSiRoCmykEUqX1mOukmzRVkZAEy/zNU42cvmjxr1EqjTlO6q5+GmX3d2c7A/5++saoiGhgr9HIwhX1Xo="}],"5B-3":[{"h":"d985af556aef0","x":"VaU+YC+RwmvCtri5z17yjgk58+tGoUhXmJLj1gge7O+cKU2SW8rjA1tXN5VS5N1QfaMVhGGjUzQoKK9LhLl1ZwZ7u8JFGFf+xVGMsSFi4sAX/d+RPTKuY6VUd8FGUngfABWm/ivmbj4QE1+h+dbfHZNrlZXspQG+wNBSL0iwB3iks6U9VJU="},{"h":"59431e0ad2188","x":"FivC0VZ9BVMNeVdDwk9mXNuSywyvlCs+ISl76cmFFsLdbjyCP+V+twUEQamTdk0KJ4m1DpaqSDpcRMgmT8K4eNDVry5U51lIfp6xSpKyyIZ/5bp1yXMW/V4hIQNoad+kcS9whW41cSYDff5C8+l36tsHAPPvDJsN30PyeXiZz2TS0W7LTu0="}],"5B-4":[{"h":"5bb767739ced5","x":"JFTOq7TLInHSo+Lhf84eBV13ZxrW1FqmhyAb1zYPgsK2NV+/XANRPLEOc1Pi501dtANNFZ78Hokq2d9KjccbykKCkajWg9BE/fSKo347ktzfqTUlvbAfY0TA6/CCnkAaq0i4SWAO9sHwnqv7Vi848nWeRjoFYK6LBJvqfDD+HqfqNg=="},{"h":"d5d514b9d9809","x":"UN7SqxpHFv5PKRSBKCefsYc2qBihz0hklmluh+pDkAZ8vm8pElI6JR8CtK9IEcz386DcdInFV0WKdVx+aPUwH9lxS4Ys7bVAN1dapqXZ/LAnEYZcYsHCoG5oiZbOyZTcC0tXoh/eK8XOoHsS/sXPcLxCSwiVmEfWwq4IDMB8Ly9s1w=="}],"5B-5":[{"h":"a354c5c0835c0","x":"yUkcGRJWQOYR9S9xhWqm5Ii56lom1RUEBxyLfbuACcUXV83tPLp3NICgBwz0s8SAzt/KwRbUJc3NjOM2TmhH1Rqp0SHgT9K6JnJGDvIlrgEXC8tUOBmVEWXoi4a0+7j85/fnUGH6WMHQGUJ/48caqZEwf39L7cpWb0rijyF6JtE="},{"h":"7f41707aa6d00","x":"ognGU4AevvJ68O5bZCAxHKLaFb1sONpECJhr1bjOa05FZM+PstZZ2Xw7huq2zVwTgf6VLwTb+At+npSPElAvkoFK2rguT222YHRAG4Yq6ghaFPEKsfCTAY7CqAB/TYeieeUqd6ZohLFCqj57wXodtgUwQWLWSvusbCe9E4l9w4E="}],"5B-6":[{"h":"1d83dadcdb8a87","x":"L5kaCBfv6LIR1Oy8I7ZOeY9Mq/c7EjS4+mZoFQH/oJuc6dlieCB8bsy6qWHtAtfAhr92bOISu0SYM0kRgjH6IatfDs+LmhPHOtZAOWrhSk95opQHEL6lztXgr89WxJOnamF5Q9/SjFqBkQJkj4qWfC1a+eKeLvucri84dmvdRA=="},{"h":"133881d6278e9f","x":"58XJ4mpE4BacOBqK2AkIBNzvD1MNj9fg+ZL9kMt+KCgk3chJtlOb97xMKr1PZhTogv4Hjr1vuIMwHF0D0a82GT5fK8V3xkeRAyyOBw3fwwSLeHNzGDKCZMr/sB2MGcbDcmJt8f5w6HzIBfc3rYFafsUxzpkZxsv9FHRHEO5IQw=="}],"5B-7":[{"h":"1dcc8194123db7","x":"dP+qkFa+Nd5PfzHhdJH1tKPiaQbMeLOJoRDtkhw54FaqpN4LaLJN9/5LMRfkM2v+RuRb3rufICuRUI+SlU/RWQLYH82uhVZVBz3jSrYRpYBXD81Xiplc2Q6qm/HywHFLpjm8i6095YYwTa2l++wyx+muVShVwE1c6+5IxhDLLQ=="},{"h":"1e4ae509d13aaa","x":"vL9u6A5f8+B2L8kwxJx17mqgiW1mOkxHANxYpYkU1qyYpiwWuPZ9MHjXm1pSNYAmRalcAJchq3Swidyn1cGSFnciVfILUGzFAiTV3ZQYV+y7rPIHFrbfxCZOapETQQSu/UypDaHIM5GtLxmj5BPwqgCNUc9ePLC4o31Rvril5Q=="}],"5B-8":[{"h":"161a92c8143099","x":"0c43NClRCwjxBfGACcj5FGjtYG+UEu28ILsEAkuQL5A1eeWILWEPtLD8Hc5dPV1y2iZp6gXfm9QMD1G04SWqhDYzC+QJK5C7z+JhyyH8wqeHXSDuy6/3oalQYkSeULF6mnIVfJLnk+OJr/0ZVbAo5QHx+2RQLiJWMKe5sjPLQOjihxxn2qDz6w=="},{"h":"5d9a0d48bcf53","x":"2Wg2DQ22XK6JOh2cX4J/gx9wH5951jnFwgrp3UyDV2k0Tmx4hnFT6dR/KkywLpHCH9J45wERFRin8zOBJZh94O1p8g7nMNxlYCAG2vpmcmNDa6BlGxupQiGwEFm3FzHEfatHrchWIWvYnzUOcpjtVPT9fq3xBwfWJWdWq+3/wmC72erVZsRuCQ=="}],"5B-9":[{"h":"1edf0eb97bd876","x":"l7iX1L66+eG01ZV+xza9mejzuqvaS2ULYISGxqUiZdAFuWgB/onumko3kQTbxk7lI9ZuFLYc5U7Tux+3EAQDn9IF89a2KWYJS3xHUULBfw52pUY8rmPBqH3fjM7R3AMAUk3m7MHbH6pb89b/Hjnt8c2KB5TPvLS0uVdUk5M="},{"h":"766f21106fa2d","x":"opuyBMdtZpGF9qpOsHsgoVI3TK0M2Ii38h8mauLFp+aVj/cfMVnDnt1HS80s1sgYU9h30AcSK52zk9ZN+Wd9Ar0ot8ofFECfq2+FFggbMHiDwHikftXsf7/lxfRNWZnavsEvgU2ymFRSpiWSb3YIXteay0gdJg8pWDWMn78="}],"5B-10":[{"h":"1f4da1137d17e0","x":"ps2/F/jr+BykgWDtRmBtTAB0gPnlXWFes0ZAIGGRSWeJmR9cOxuKRgEi7997FLWfNmC/5gndsOdjeq3YzDy6SY4+74hvd1V/LA5i5eUeWaTaSw7L5XapSD24+yQy7/NJ8jX9g5pMs7TBoJP/nzMCesenDg=="},{"h":"19b85c3211ef","x":"8m9VCLgiPDDiFQkZK85F9ny68HscMuGE6iwhaTGbZD90tInKatAuSR8rDMc6hy8mwV5dsh0g/mk6Gh60V0ncRAGWPBbRJVrXH+qSZmUkCwjuqkZ1yYlFselfT4z6uY8Gj1L/MVgDe8gV8AoT2Z5S1cVNQQ=="}],"5B-11":[{"h":"15f87ff6785c51","x":"sV48Fg+TPO3iuuswZ0qoR+rCBzD96KOeKUbVMyN3l8f9Ah3gpFcmfKZeZ2F5rbjvT0tCHKMHCqM6TGtHVqQlUqk3sIL82Tb2ZX3kBMuC6+jbCGt0UMhjkQHqLM+YZwLPdnxFba5cCyugVGFE/SqygIofr0JZbSQ1hpBZMg4RiQ5FNn35tYtSCO/6lQ8rUw4VGI4pkk9/"},{"h":"accd4ac7f836f","x":"aCj+Ow3r5lMAqq+v0CUG7Ga6kl2nJvuuoqXJPW/GCH1CJFN39zjTo8ar5LFozAFIiUl3pxIsosYrhyxQWqvnpR19UFTGlkcYGtdnhoKyRqurckbxx5PYLEk4vw1nxCTovFmBI0c+l9PFDtznd8km/gsSkz8Svf5OdTxH2EM251IOwU1Bq+DxVjONcFK0MVXrcD5exFLl"},{"h":"1fc5d2faaab983","x":"oMbQM+Jp34gpIHZdoDWcxP5pLk9xDK0G8b6zD/H5my3hUfukAk5gKK1CiHtKvJJIHUVC4o4+vnXayh4cIwI3Q3nCzs3j6DZO6Av0Fw+5/rw1V5q9H73f2OqXVOego7omxQydMDTBA4TaTmo01mPwUttEaGUrtQEKxVxzZT9MMkQgoo4pAn/LHBmGk1VPbYq8O2bflnY1"}],"DEMO":[{"h":"13a066f88bac71","x":"tCZINrfckT5wNGJX/B/QIlI5ZBfndGf5n1FjPXRXJjW+84Kjfw6Kukgy0bXB/Gmpkv/Z5BIlzRIuv3IgzFJ7CdqAHc/jndS3HjsQJTFsPEH3h6/AcvYFmO4P/SdXsxpdDQm/nKodc8HAE18YwPoJ0ChJTg=="}]}};
+/* Mission content. Worlds: 1 = Past Simple, 2 = Present Perfect, 3 = both. */
+const WORLDS = [
+  { id: 1, name: "The Past Island", tag: "Past Simple", art: "island" },
+  { id: 2, name: "The Bridge to Now", tag: "Present Perfect", art: "bridge" },
+  { id: 3, name: "The Time Storm", tag: "Past Simple + Present Perfect", art: "storm" }
+];
+
+const POWER = {
+  ps: { title: "Past Simple", lines: [
+    "Use it for finished actions in the past.",
+    "Regular verbs: add <b>-ed</b> → play → play<b>ed</b>",
+    "Irregular verbs change → go → <b>went</b>, see → <b>saw</b>",
+    "Negative: <b>didn't</b> + verb → I <b>didn't see</b> it.",
+    "Question: <b>Did</b> + you + verb? → <b>Did</b> you <b>see</b> it?",
+    "Clue words: <b>yesterday, last week, two days ago, in 2020</b>"
+  ]},
+  pp: { title: "Present Perfect", lines: [
+    "<b>have / has</b> + past participle → I <b>have eaten</b>. She <b>has seen</b>.",
+    "<b>ever</b> (questions): Have you <b>ever</b> tried sushi?",
+    "<b>never</b>: I've <b>never</b> eaten snails.",
+    "<b>just</b> = a very short time ago: I've <b>just</b> had lunch.",
+    "<b>already</b> (+) and <b>yet</b> (− and ?): I've <b>already</b> finished. I haven't finished <b>yet</b>.",
+    "<b>for</b> + a period: for two years · <b>since</b> + a start: since 2020"
+  ]},
+  mix: { title: "Past Simple or Present Perfect?", lines: [
+    "A finished time (yesterday, last week, ago, in 2019) → <b>Past Simple</b>",
+    "No time, or up to now (ever, never, just, already, yet, for, since) → <b>Present Perfect</b>",
+    "I <b>went</b> to Rome <b>last year</b>. · I <b>have been</b> to Rome."
+  ]}
+};
+
+const MODES = {
+  E: {
+    name: "Explorer Mode", short: "Explorer", sheet: "Regular",
+    missions: [
+      { w: 1, p: "ps", type: "sort", title: "Verb Sorting Station",
+        ask: "Is the past form regular (-ed) or irregular? Put each verb in the right box.",
+        buckets: ["Regular (-ed)", "Irregular"],
+        items: [["play", 0], ["see", 1], ["rain", 0], ["go", 1], ["watch", 0], ["take", 1], ["visit", 0], ["have", 1], ["start", 0], ["eat", 1]] },
+      { w: 1, p: "ps", type: "match", title: "Time Twins",
+        ask: "Match each verb with its past form.",
+        pairs: [["go", "went"], ["see", "saw"], ["eat", "ate"], ["have", "had"], ["take", "took"], ["feel", "felt"], ["make", "made"], ["think", "thought"]] },
+      { w: 1, p: "ps", type: "mcq", title: "Storm Quiz",
+        ask: "Choose the correct answer.",
+        items: [
+          { q: "We ___ a big storm yesterday.", o: ["saw", "seed", "see"] },
+          { q: "It ___ all night last night.", o: ["rained", "rains", "rainned"] },
+          { q: "I ___ my homework two hours ago.", o: ["did", "do", "doed"] },
+          { q: "They ___ go to the beach last summer.", o: ["didn't", "don't", "wasn't"] },
+          { q: "___ you see the lightning last night?", o: ["Did", "Do", "Were"] },
+          { q: "She didn't ___ the thunder.", o: ["hear", "heard", "hears"] },
+          { q: "We ___ pizza for dinner last Friday.", o: ["had", "have", "haved"] },
+          { q: "My dad ___ in Venezuela in 2015.", o: ["lived", "live", "livd"] }
+        ] },
+      { w: 1, p: "ps", type: "tf", title: "The Stormy Day",
+        ask: "Read the story. Are the sentences true or false?",
+        text: "Last Saturday, Mia and her brother Tom went to the forest with their dad. In the morning, the weather was sunny and warm. They walked for two hours and had a picnic near a river. Suddenly, dark clouds appeared in the sky. It started to rain and they heard thunder! They didn't have umbrellas, so they ran to a small wooden hut. They waited there for an hour. Tom was scared, but Mia told funny stories. When the storm stopped, they saw a beautiful rainbow.",
+        items: [["They went to the forest last Saturday.", true], ["The weather was cold in the morning.", false], ["They had a picnic near a river.", true], ["They had umbrellas.", false], ["They waited in the hut for two hours.", false], ["They saw a rainbow after the storm.", true]] },
+      { w: 1, p: "ps", type: "write", title: "Sentence Builder",
+        ask: "Write the full sentence in the Past Simple.",
+        items: [
+          { q: "I / watch / a film / yesterday", a: ["I watched a film yesterday", "Yesterday I watched a film"] },
+          { q: "we / not / see / the storm", a: ["We didn't see the storm"] },
+          { q: "she / go / to the park / last Sunday", a: ["She went to the park last Sunday", "Last Sunday she went to the park"] },
+          { q: "they / play / football / two days ago", a: ["They played football two days ago", "Two days ago they played football"] },
+          { q: "he / not / eat / breakfast / this morning", a: ["He didn't eat breakfast this morning", "This morning he didn't eat breakfast"] },
+          { q: "you / visit / your grandma / last week / ?", a: ["Did you visit your grandma last week"] }
+        ] },
+      { w: 2, p: "pp", type: "sort", title: "For or Since?",
+        ask: "For or since? Put each time phrase in the right box.",
+        buckets: ["for", "since"],
+        items: [["two years", 0], ["2020", 1], ["March", 1], ["a long time", 0], ["last Tuesday", 1], ["three days", 0], ["I was six", 1], ["ten minutes", 0], ["yesterday", 1], ["a week", 0]] },
+      { w: 2, p: "pp", type: "bank", title: "Power Words",
+        ask: "Tap a gap, then tap a word. You can use a word more than once.",
+        bank: ["ever", "never", "just", "already", "yet"],
+        items: [
+          { t: "Have you ___ tried Mexican food?", a: [["ever"]] },
+          { t: "I've ___ eaten sushi. It looks strange!", a: [["never"]] },
+          { t: "I'm not hungry. I've ___ had a big sandwich.", a: [["just", "already"]] },
+          { t: "Can I help? – No, thanks! I've ___ washed the dishes.", a: [["already", "just"]] },
+          { t: "Have you finished your homework ___?", a: [["yet"]] },
+          { t: "She hasn't called me ___.", a: [["yet"]] },
+          { t: "We've ___ been to Italy, but we want to go one day.", a: [["never"]] },
+          { t: "Look! The pizza has ___ arrived. It's hot!", a: [["just", "already"]] }
+        ] },
+      { w: 3, p: "mix", type: "sort", title: "Time Detective",
+        ask: "Which tense goes with each clue? Put each one in the right box.",
+        buckets: ["Past Simple", "Present Perfect"],
+        items: [["yesterday", 0], ["ever", 1], ["last week", 0], ["already", 1], ["two days ago", 0], ["yet", 1], ["in 2019", 0], ["never", 1], ["last night", 0], ["since Monday", 1]] },
+      { w: 3, p: "mix", type: "order", title: "Word Train",
+        ask: "Tap the words in the right order to build the sentence.",
+        items: [
+          { w: ["you", "ever", "have", "tried", "snails", "?"], a: ["Have you ever tried snails?"] },
+          { w: ["went", "I", "to", "the", "cinema", "yesterday", "."], a: ["I went to the cinema yesterday.", "Yesterday I went to the cinema."] },
+          { w: ["has", "she", "finished", "already", "her", "homework", "."], a: ["She has already finished her homework.", "She has finished her homework already."] },
+          { w: ["didn't", "we", "last", "the", "see", "film", "night", "."], a: ["We didn't see the film last night.", "Last night we didn't see the film."] },
+          { w: ["they", "lived", "have", "here", "2015", "since", "."], a: ["They have lived here since 2015.", "Since 2015 they have lived here."] },
+          { w: ["did", "what", "you", "eat", "breakfast", "for", "?"], a: ["What did you eat for breakfast?"] }
+        ] },
+      { w: 3, p: "mix", type: "mcq", title: "Final Boss Quiz",
+        ask: "Look at the clue words. Choose the correct answer.",
+        items: [
+          { q: "I ___ this restaurant last Sunday.", o: ["went to", "have been to"] },
+          { q: "I ___ this restaurant three times. It's great!", o: ["have been to", "went to"] },
+          { q: "She ___ her phone two years ago.", o: ["got", "has got"] },
+          { q: "She ___ her phone for two years.", o: ["has had", "had"] },
+          { q: "___ you ever ___ a horror film?", o: ["Have / watched", "Did / watch"] },
+          { q: "___ you ___ a horror film last night?", o: ["Did / watch", "Have / watched"] },
+          { q: "We ___ in this town since 2018.", o: ["have lived", "lived"] },
+          { q: "We ___ in Ankara in 2018.", o: ["lived", "have lived"] }
+        ] }
+    ]
+  },
+  H: {
+    name: "Hero Mode", short: "Hero", sheet: "Challenging",
+    missions: [
+      { w: 1, p: "ps", type: "gap", title: "Storm Report",
+        ask: "Write the verb in the Past Simple.",
+        items: [
+          { t: "The storm ___ (begin) at midnight.", a: [["began"]] },
+          { t: "We ___ (hear) a strange sound outside.", a: [["heard"]] },
+          { t: "Lightning ___ (hit) the old tree.", a: [["hit"]] },
+          { t: "My mum ___ (buy) candles at the shop.", a: [["bought"]] },
+          { t: "I ___ (not / sleep) well last night.", a: [["didn't sleep"]] },
+          { t: "The wind ___ (blow) really hard.", a: [["blew"]] },
+          { t: "___ you ___ (see) the rainbow?", a: [["did"], ["see"]] },
+          { t: "We ___ (stay) at home all day.", a: [["stayed"]] }
+        ] },
+      { w: 1, p: "ps", type: "write", title: "Flip It!",
+        ask: "Change the sentence. (−) = make it negative. (?) = make it a question.",
+        items: [
+          { q: "(−) They saw the lightning.", a: ["They didn't see the lightning"] },
+          { q: "(?) It snowed last night.", a: ["Did it snow last night"] },
+          { q: "(−) She took a photo of the storm.", a: ["She didn't take a photo of the storm"] },
+          { q: "(?) You felt scared.", a: ["Did you feel scared"] },
+          { q: "(−) We went to the mountains.", a: ["We didn't go to the mountains"] },
+          { q: "(?) He made a snowman.", a: ["Did he make a snowman"] }
+        ] },
+      { w: 1, p: "ps", type: "story", title: "Mountain Story",
+        ask: "Complete the story. Use the verbs in the box in the Past Simple.",
+        verbs: ["decide", "be", "take", "start", "fall", "carry", "find", "come"],
+        text: "Last winter, my friend Leo and I ___ to climb a small mountain. In the morning, the sky ___ clear and blue. We ___ sandwiches and hot chocolate in our bags. After two hours, it ___ to snow. Leo ___ on the ice and hurt his foot! I ___ his bag and we walked slowly. Then we ___ a small house. A kind old man ___ out and gave us tea.",
+        a: [["decided"], ["was"], ["took", "carried"], ["started"], ["fell"], ["carried", "took"], ["found"], ["came"]] },
+      { w: 2, p: "pp", type: "order", title: "Word Train",
+        ask: "Tap the words in the right order to build the sentence.",
+        items: [
+          { w: ["ever", "you", "have", "eaten", "snails", "?"], a: ["Have you ever eaten snails?"] },
+          { w: ["has", "never", "she", "a", "made", "cake", "."], a: ["She has never made a cake."] },
+          { w: ["they", "already", "have", "the", "booked", "table", "."], a: ["They have already booked the table.", "They have booked the table already."] },
+          { w: ["yet", "you", "have", "finished", "lunch", "?"], a: ["Have you finished lunch yet?"] },
+          { w: ["just", "has", "the", "arrived", "waiter", "."], a: ["The waiter has just arrived."] },
+          { w: ["I", "this", "had", "have", "since", "phone", "March", "."], a: ["I have had this phone since March.", "Since March I have had this phone."] }
+        ] },
+      { w: 2, p: "pp", type: "gap", title: "Power Words Pro",
+        ask: "Write the verb in the Present Perfect. Put the word in brackets in the right place.",
+        items: [
+          { t: "I ___ (never / eat) brown sauce.", a: [["have never eaten"]] },
+          { t: "___ you ___ (ever / try) Japanese food?", a: [["have"], ["ever tried"]] },
+          { t: "We ___ (already / order) our pizza.", a: [["have already ordered"]] },
+          { t: "She ___ (not / finish) her dessert yet.", a: [["hasn't finished"]] },
+          { t: "My dad ___ (just / cook) pancakes!", a: [["has just cooked"]] },
+          { t: "They ___ (live) in this house for ten years.", a: [["have lived"]] },
+          { t: "I ___ (know) my best friend since 2020.", a: [["have known"]] },
+          { t: "___ Tom ___ (be) to a Mexican restaurant?", a: [["has"], ["been"]] }
+        ] },
+      { w: 2, p: "pp", type: "short", title: "Sam's Food Blog",
+        ask: "Read the blog. Write short answers.",
+        text: "Hi, I'm Sam and I love food! I've tried food from lots of countries. I've eaten Italian pasta, Turkish kebabs and Mexican tacos. My favourite is Japanese sushi – I've had it five times this year! But I've never eaten snails. They look strange! I've just opened a new page on my blog called 'Cooking with Sam'. I've already written two recipes: pancakes and lemon cake. I haven't made a video yet, but I want to make one soon. I've had this blog since 2023, and more than 500 people have read it!",
+        items: [
+          { q: "What is Sam's favourite food?", k: [["sushi"]], show: "Sushi." },
+          { q: "How many times has Sam had sushi this year?", k: [["five", "5"]], show: "Five times." },
+          { q: "What food has Sam never eaten?", k: [["snail"]], show: "Snails." },
+          { q: "How many recipes has Sam written?", k: [["two", "2"]], show: "Two (pancakes and lemon cake)." },
+          { q: "How long has Sam had the blog?", k: [["2023"]], show: "Since 2023." }
+        ] },
+      { w: 3, p: "mix", type: "bankstory", title: "At the Restaurant",
+        ask: "Tap a gap, then tap a word to complete the dialogue. You can use a word more than once.",
+        bank: ["have", "came", "ordered", "eaten", "tried", "had", "seen", "went"],
+        lines: [
+          ["Waiter", "Good evening! ___ you been here before?"],
+          ["Ella", "Yes, we ___ here last month."],
+          ["Waiter", "Great! ___ you decided what to order?"],
+          ["Ella", "Yes. I ___ the fish last time and it was delicious."],
+          ["Max", "I've never ___ fish. I'd like a burger, please."],
+          ["Waiter", "Sure. And have you ever ___ our lemon cake?"],
+          ["Max", "Yes, I ___ it on my birthday two years ago!"],
+          ["Ella", "And I've just ___ it on the menu. Yum!"]
+        ],
+        a: [["have"], ["came", "went"], ["have"], ["ordered", "had"], ["eaten", "tried", "had"], ["tried", "had", "eaten"], ["had"], ["seen"]] },
+      { w: 3, p: "mix", type: "write", title: "Bug Hunter",
+        ask: "Each sentence has one mistake. Write the correct sentence.",
+        items: [
+          { q: "I have seen that film last week.", a: ["I saw that film last week"] },
+          { q: "We didn't went to school yesterday.", a: ["We didn't go to school yesterday"] },
+          { q: "They have lived here since five years.", a: ["They have lived here for five years"] },
+          { q: "He has finished his homework yesterday.", a: ["He finished his homework yesterday"] },
+          { q: "I have known her for 2019.", a: ["I have known her since 2019"] },
+          { q: "Did you saw the rainbow?", a: ["Did you see the rainbow"] }
+        ] },
+      { w: 3, p: "mix", type: "story", title: "Maria's Things",
+        ask: "Past Simple or Present Perfect? Write the verbs in the correct form.",
+        text: "Maria loves her things! She ___ (get) her phone two years ago. She ___ (have) it for two years and it still works well. Last winter, she ___ (make) a red jumper. She ___ (wear) it a lot since then! She ___ (find) her favourite book in a park three weeks ago. She ___ (read) it twice now. Last year she ___ (win) her skis in a competition, but she ___ (not / use) them yet.",
+        a: [["got"], ["has had"], ["made"], ["has worn"], ["found"], ["has read"], ["won"], ["hasn't used"]] },
+      { w: 3, p: "mix", type: "free", title: "Your Time Capsule",
+        ask: "Write about YOU. Finish each sentence (at least 4 words). Your teacher will read them!",
+        items: [
+          { q: "Something you have never done:", s: "I have never " },
+          { q: "Something you have already done this week:", s: "I have already " },
+          { q: "Something you did yesterday:", s: "Yesterday I " },
+          { q: "Something you did last summer:", s: "Last summer I " }
+        ] }
+    ]
+  }
+};
+
+const LOGO = "data:image/webp;base64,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";
+const FORM = "https://docs.google.com/forms/d/e/1FAIpQLSeQTQ6GWH4syTtaCXoU-bx-3pVjJ85_zgkb7zV8qhaP3grYpg/formResponse";
+const F = { name: "entry.84255518", cls: "entry.1137484725", level: "entry.1832096875", correct: "entry.546249971", wrong: "entry.175801358", score: "entry.1359449764", team: "entry.2080871554", writing: "entry.1671835570" };
+</script>
+
+<script>
+{
+/* ---------- helpers ---------- */
+const $ = s => document.querySelector(s);
+const app = $("#app"), layer = $("#layer");
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+function cyrb53(s, seed) { let h1 = 0xdeadbeef ^ seed, h2 = 0x41c6ce57 ^ seed; for (let i = 0; i < s.length; i++) { const c = s.charCodeAt(i); h1 = Math.imul(h1 ^ c, 2654435761); h2 = Math.imul(h2 ^ c, 1597334677); } h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507); h1 ^= Math.imul(h2 ^ (h2 >>> 13), 3266489909); h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507); h2 ^= Math.imul(h1 ^ (h1 >>> 13), 3266489909); return 4294967296 * (2097151 & h2) + (h1 >>> 0); }
+function mul(a) { return () => { a = (a + 0x6D2B79F5) | 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return (t ^ (t >>> 14)) >>> 0; }; }
+const hkey = s => cyrb53(s, 1913).toString(16);
+function dec(b64, key) { const k = cyrb53(key, 7331); const g = mul(((k % 4294967296) ^ Math.floor(k / 4294967296)) >>> 0); const bin = atob(b64); const out = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i) ^ (g() & 255); return JSON.parse(new TextDecoder().decode(out)); }
+const TRM = { "İ": "i", "I": "i", "ı": "i", "Ş": "s", "ş": "s", "Ğ": "g", "ğ": "g", "Ü": "u", "ü": "u", "Ö": "o", "ö": "o", "Ç": "c", "ç": "c", "Â": "a", "â": "a", "Î": "i", "î": "i", "Û": "u", "û": "u" };
+const nameNorm = s => s.replace(/[İIıŞşĞğÜüÖöÇçÂâÎîÛû]/g, c => TRM[c]).toLowerCase().replace(/[^a-z]+/g, " ").trim().split(/\s+/).filter(Boolean);
+/* answer normaliser: case, punctuation, contractions, Turkish keyboard letters */
+function nrm(s) {
+  s = String(s).replace(/[ıİ]/g, "i").toLowerCase().replace(/[’‘`´]/g, "'");
+  s = s.replace(/\bcan'?t\b/g, "can not").replace(/\bcannot\b/g, "can not").replace(/\bwon'?t\b/g, "will not").replace(/n't\b/g, " not");
+  s = s.replace(/\b(did|do|does|has|have|had|is|are|was|were)nt\b/g, "$1 not");
+  s = s.replace(/'ve\b/g, " have").replace(/'m\b/g, " am").replace(/'re\b/g, " are").replace(/'ll\b/g, " will").replace(/'s\b/g, " has");
+  return s.replace(/[^a-z0-9 ]+/g, " ").replace(/\s+/g, " ").trim();
+}
+const same = (x, list) => list.some(a => nrm(a) === nrm(x));
+function seeded(str) { return mul(cyrb53(str, 99) >>> 0); }
+function shuffle(arr, key) { const r = seeded(key), a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = r() % (i + 1);[a[i], a[j]] = [a[j], a[i]]; } return a; }
+const isPunct = w => /^[?.!,]+$/.test(w);
+const gapsIn = t => t.split("___").length - 1;
+function toast(t) { const d = document.createElement("div"); d.className = "toast"; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), 2200); }
+function confetti() { const c = document.createElement("div"); c.className = "confetti"; const cols = ["#ffd23f", "#ff8a3d", "#21c7be", "#7b5cff", "#38c172", "#ff5a5f"]; let h = ""; for (let i = 0; i < 70; i++) h += `<i style="left:${Math.random() * 100}%;background:${cols[i % 6]};animation-duration:${2 + Math.random() * 2}s;animation-delay:${Math.random() * .6}s"></i>`; c.innerHTML = h; document.body.appendChild(c); setTimeout(() => c.remove(), 4800); }
+const store = { get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } }, del(k) { try { localStorage.removeItem(k); } catch (e) { } } };
+
+/* ---------- art ---------- */
+const AV = {
+  astro: ["Astronaut", '<circle cx="50" cy="54" r="38" fill="#eef1ff"/><circle cx="50" cy="54" r="38" fill="none" stroke="#c7cdf5" stroke-width="5"/><rect x="24" y="38" width="52" height="34" rx="17" fill="#2b1f73"/><rect x="30" y="43" width="18" height="8" rx="4" fill="#7fe3ff" opacity=".8"/><circle cx="50" cy="12" r="6" fill="#ff8a3d"/><rect x="48" y="12" width="4" height="8" fill="#c7cdf5"/>'],
+  robot: ["Robot", '<rect x="16" y="26" width="68" height="58" rx="16" fill="#9aa7c7"/><rect x="24" y="36" width="52" height="30" rx="10" fill="#1f1a3d"/><circle cx="38" cy="51" r="7" fill="#21c7be"/><circle cx="62" cy="51" r="7" fill="#21c7be"/><rect x="36" y="72" width="28" height="5" rx="2.5" fill="#1f1a3d"/><rect x="48" y="12" width="4" height="14" fill="#9aa7c7"/><circle cx="50" cy="10" r="6" fill="#ff5a5f"/>'],
+  alien: ["Alien", '<ellipse cx="50" cy="56" rx="34" ry="36" fill="#7ee081"/><circle cx="34" cy="50" r="9" fill="#fff"/><circle cx="50" cy="40" r="9" fill="#fff"/><circle cx="66" cy="50" r="9" fill="#fff"/><circle cx="35" cy="51" r="4" fill="#1f1a3d"/><circle cx="51" cy="41" r="4" fill="#1f1a3d"/><circle cx="67" cy="51" r="4" fill="#1f1a3d"/><path d="M38 72q12 9 24 0" stroke="#1f1a3d" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M30 24l-8-14M70 24l8-14" stroke="#7ee081" stroke-width="5" stroke-linecap="round"/>'],
+  dino: ["Dino", '<path d="M20 30l8-14 8 12 8-14 8 12 8-14 8 12 8-12v20H20z" fill="#ff8a3d"/><rect x="16" y="28" width="68" height="60" rx="26" fill="#38c172"/><circle cx="36" cy="52" r="9" fill="#fff"/><circle cx="64" cy="52" r="9" fill="#fff"/><circle cx="38" cy="53" r="4.5" fill="#1f1a3d"/><circle cx="62" cy="53" r="4.5" fill="#1f1a3d"/><path d="M34 72q16 10 32 0" stroke="#1f1a3d" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="26" cy="66" r="4" fill="#ff9aa2"/><circle cx="74" cy="66" r="4" fill="#ff9aa2"/>'],
+  ninja: ["Ninja", '<circle cx="50" cy="54" r="38" fill="#2b2650"/><rect x="18" y="40" width="64" height="22" rx="11" fill="#ffd8b5"/><circle cx="38" cy="51" r="4.5" fill="#1f1a3d"/><circle cx="62" cy="51" r="4.5" fill="#1f1a3d"/><rect x="14" y="30" width="72" height="8" rx="4" fill="#ff5a5f"/><path d="M84 34l12-8M84 34l12 4" stroke="#ff5a5f" stroke-width="5" stroke-linecap="round"/>'],
+  cat: ["Cat Hero", '<path d="M18 40L24 10l20 18zM82 40L76 10 56 28z" fill="#ffa94d"/><circle cx="50" cy="56" r="36" fill="#ffa94d"/><circle cx="36" cy="52" r="6" fill="#1f1a3d"/><circle cx="64" cy="52" r="6" fill="#1f1a3d"/><path d="M46 64h8l-4 5z" fill="#ff5a5f"/><path d="M50 69q-6 6-12 2M50 69q6 6 12 2" stroke="#1f1a3d" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M22 62h14M22 70h14M64 62h14M64 70h14" stroke="#1f1a3d" stroke-width="2.5" stroke-linecap="round"/><rect x="26" y="36" width="48" height="10" rx="5" fill="#7b5cff" opacity=".9"/>']
+};
+const avSvg = k => `<svg viewBox="0 0 100 100" aria-hidden="true">${(AV[k] || AV.astro)[1]}</svg>`;
+const ANIMAL = { fox: "🦊", owl: "🦉", lion: "🦁", dolphin: "🐬", wolf: "🐺", panda: "🐼", eagle: "🦅", penguin: "🐧", koala: "🐨", tiger: "🐯", turtle: "🐢", parrot: "🦜" };
+const PORTAL = `<svg class="portal" viewBox="0 0 300 300" aria-hidden="true"><defs><radialGradient id="pg" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff6c9"/><stop offset=".35" stop-color="#ffd23f"/><stop offset=".7" stop-color="#ff8a3d"/><stop offset="1" stop-color="#7b5cff" stop-opacity="0"/></radialGradient></defs><circle cx="150" cy="150" r="140" fill="url(#pg)" opacity=".55"/><g class="spin"><circle cx="150" cy="150" r="112" fill="none" stroke="#21c7be" stroke-width="10" stroke-dasharray="40 22" stroke-linecap="round"/></g><g class="spin2"><circle cx="150" cy="150" r="92" fill="none" stroke="#ffd23f" stroke-width="8" stroke-dasharray="18 14" stroke-linecap="round"/></g><circle cx="150" cy="150" r="70" fill="#fffaf0"/><circle cx="150" cy="150" r="70" fill="none" stroke="#2b1f73" stroke-width="8"/><g stroke="#2b1f73" stroke-width="5" stroke-linecap="round"><path d="M150 92v10M150 198v10M92 150h10M198 150h10"/></g><path d="M150 150V112" stroke="#ff5a5f" stroke-width="8" stroke-linecap="round"/><path d="M150 150l-26 16" stroke="#2b1f73" stroke-width="8" stroke-linecap="round"/><circle cx="150" cy="150" r="9" fill="#2b1f73"/><path d="M58 70l6 14 14 6-14 6-6 14-6-14-14-6 14-6zM246 214l4 9 9 4-9 4-4 9-4-9-9-4 9-4z" fill="#ffd23f"/></svg>`;
+const WART = {
+  island: `<svg viewBox="0 0 700 200" aria-hidden="true"><rect width="700" height="200" fill="#ff9a5a"/><circle cx="560" cy="60" r="34" fill="#ffe27a"/><path d="M0 150Q175 120 350 150T700 150V200H0z" fill="#2aa6c9"/><path d="M220 160L330 40l40 30 30-30 120 120z" fill="#7a4a3a"/><path d="M330 40l40 30 30-30-20-14-25 10-15-12z" fill="#ff5a5f"/><path d="M345 22q10-20 30-14t26 -16" stroke="#9b8b8b" stroke-width="10" fill="none" stroke-linecap="round" opacity=".7"/><path d="M180 170Q350 135 560 170z" fill="#ffd27a"/><path d="M120 168q-4-50 14-80" stroke="#7a4a3a" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M134 88q-40-6-58 18M134 88q30-20 60-6M134 88q-10-34 18-48M134 88q-34-26-60-10" stroke="#2e9e5b" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M560 170c0-20 30-24 36-6 10-14 34-6 30 8z" fill="#2e9e5b"/></svg>`,
+  bridge: `<svg viewBox="0 0 700 200" aria-hidden="true"><rect width="700" height="200" fill="#21c7be"/><path d="M0 140h700v60H0z" fill="#1a8fb0"/><path d="M0 120q90-40 170 0v80H0zM530 120q90-40 170 0v80H530z" fill="#2e9e5b"/><path d="M150 120Q350 10 550 120" stroke="#ffd23f" stroke-width="14" fill="none"/><path d="M140 122h420" stroke="#7a4a3a" stroke-width="14" stroke-linecap="round"/><g stroke="#ffd23f" stroke-width="5"><path d="M210 122V84M260 122V62M310 122V50M350 122V46M390 122V50M440 122V62M490 122V84"/></g><circle cx="350" cy="58" r="30" fill="#fffaf0" stroke="#2b1f73" stroke-width="6"/><path d="M350 58V40M350 58l12 8" stroke="#2b1f73" stroke-width="5" stroke-linecap="round"/><circle cx="90" cy="40" r="16" fill="#fff" opacity=".8"/><circle cx="112" cy="44" r="20" fill="#fff" opacity=".8"/><circle cx="600" cy="34" r="14" fill="#fff" opacity=".8"/></svg>`,
+  storm: `<svg viewBox="0 0 700 200" aria-hidden="true"><rect width="700" height="200" fill="#3a2a8a"/><circle cx="350" cy="100" r="150" fill="none" stroke="#7b5cff" stroke-width="22" opacity=".5"/><circle cx="350" cy="100" r="100" fill="none" stroke="#21c7be" stroke-width="14" opacity=".5" stroke-dasharray="50 30"/><g fill="#d9d3f5"><circle cx="160" cy="70" r="34"/><circle cx="200" cy="56" r="40"/><circle cx="244" cy="74" r="30"/><circle cx="470" cy="66" r="34"/><circle cx="512" cy="52" r="42"/><circle cx="556" cy="72" r="30"/></g><path d="M206 92l-24 46h22l-14 44 40-58h-24l18-32z" fill="#ffd23f"/><path d="M516 92l-24 46h22l-14 44 40-58h-24l18-32z" fill="#ffd23f"/><path d="M330 120h40l-6 50h-28z" fill="#9aa7c7"/><circle cx="350" cy="104" r="26" fill="#fffaf0" stroke="#ff8a3d" stroke-width="6"/><path d="M350 104V88M350 104l10 6" stroke="#2b1f73" stroke-width="4" stroke-linecap="round"/></svg>`
+};
+const MODEICO = { E: '<svg class="ico" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="40" fill="#ffffff30"/><path d="M50 18l10 22 24 3-18 16 5 24-21-12-21 12 5-24-18-16 24-3z" fill="#ffd23f"/></svg>', H: '<svg class="ico" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="40" fill="#ffffff30"/><path d="M56 12L30 54h18l-6 34 28-46H52z" fill="#ffd23f"/></svg>' };
+
+/* ---------- state ---------- */
+let U = null;      // { rec, key }
+let ST = null;     // saved progress
+let UI = {};
+const blank = () => ({ av: null, E: { m: {}, d: {} }, H: { m: {}, d: {} }, rw: null });
+const skey = () => "tt5:" + U.rec.sid;
+function save() { store.set(skey(), ST); }
+function totalXP() { let x = 0; for (const md of ["E", "H"]) for (const k in ST[md].m) x += ST[md].m[k].c * 10; return x; }
+const modeDone = md => MODES[md].missions.every((_, i) => ST[md].m[i]);
+const doneCount = md => MODES[md].missions.filter((_, i) => ST[md].m[i]).length;
+const anyDone = () => modeDone("E") || modeDone("H");
+const clsLabel = c => c === "5A" ? "5/A" : c === "5B" ? "5/B" : c;
+
+function tryLogin(raw) {
+  const toks = nameNorm(raw);
+  if (toks.length < 2) return null;
+  const v = toks.slice().sort().join(" ");
+  const blob = DATA.logins[hkey(v)];
+  if (!blob) return null;
+  try { return { rec: dec(blob, v), key: v }; } catch (e) { return null; }
+}
+function start(u) {
+  U = u; store.set("tt5:last", u.key);
+  ST = Object.assign(blank(), store.get(skey()) || {});
+  for (const md of ["E", "H"]) if (modeDone(md) && !ST[md].res) finishModeQuiet(md);
+  retrySend();
+  if (!ST.av) viewAvatar(); else viewHub();
+}
+
+/* ---------- results to teacher ---------- */
+function send(md) {
+  if (U.rec.teacher) return;
+  const r = ST[md].res; if (!r) return;
+  const body = new URLSearchParams();
+  body.append(F.name, U.rec.n); body.append(F.cls, clsLabel(U.rec.c)); body.append(F.level, MODES[md].sheet);
+  body.append(F.correct, r.c); body.append(F.wrong, r.t - r.c); body.append(F.score, r.p);
+  body.append(F.team, U.rec.num); body.append(F.writing, r.wr || "");
+  ST[md].pend = true; save();
+  fetch(FORM, { method: "POST", mode: "no-cors", body }).then(() => { ST[md].pend = false; ST[md].sent = true; save(); }).catch(() => { });
+}
+function retrySend() { for (const md of ["E", "H"]) if (ST[md].pend && !U.rec.teacher) send(md); }
+window.addEventListener("online", () => { if (U && ST) retrySend(); });
+
+/* ---------- screens ---------- */
+function topBar() {
+  return `${U.rec.teacher ? '<div class="teacherbar">TEACHER TEST MODE · results are not sent · all missions open</div>' : ""}
+  <div class="top"><div class="av">${avSvg(ST.av)}</div><div class="who">${esc(U.rec.n)}<small>Time Traveller · ${esc(clsLabel(U.rec.c))}</small></div><div class="xp">⚡ ${totalXP()} XP</div></div>`;
+}
+
+function viewLogin(msg) {
+  const last = store.get("tt5:last");
+  let back = "";
+  if (last && DATA.logins[hkey(last)]) { try { const r = dec(DATA.logins[hkey(last)], last); back = `<div class="card login" style="margin-bottom:14px;text-align:center"><b style="font-size:19px">Welcome back, ${esc(r.n.split(" ")[0])}! 👋</b><div class="row"><button class="btn green" data-act="resume">CONTINUE ▶</button><button class="btn ghost" style="color:var(--ink);background:#efeaff" data-act="notme">Not you?</button></div></div>`; } catch (e) { } }
+  app.innerHTML = `<div class="hero">
+    <div class="logo"><img src="${LOGO}" alt="Özel PEV Okulları"></div>
+    ${PORTAL}
+    <h1 class="title">TIME TRAVELLERS</h1>
+    <div class="sub">English · 5th Grade · Past Simple &amp; Present Perfect</div>
+    ${back}
+    <form class="card login" id="lf" autocomplete="off">
+      <label for="nm">Type your name and surname</label>
+      <input class="field" id="nm" autocapitalize="words" spellcheck="false" placeholder="e.g. Ali Turgut">
+      <div class="err" id="er">${msg ? esc(msg) : ""}</div>
+      <button class="btn big" type="submit">START THE ADVENTURE 🚀</button>
+    </form>
+    <div class="tags"><span class="tag">🗺️ 3 worlds</span><span class="tag">🎯 10 missions</span><span class="tag">🔑 a secret code</span></div>
+    <div class="foot">Your progress is saved on this device.</div></div>`;
+  $("#lf").onsubmit = e => { e.preventDefault(); const u = tryLogin($("#nm").value); if (u) start(u); else { $("#er").textContent = "Hmm, we can't find this name. Check the spelling and try again!"; } };
+  const r = app.querySelector('[data-act="resume"]'); if (r) r.onclick = () => { const u = tryLogin(last); if (u) start(u); };
+  const n = app.querySelector('[data-act="notme"]'); if (n) n.onclick = () => { store.del("tt5:last"); viewLogin(); };
+}
+
+function viewAvatar() {
+  let pick = ST.av || null;
+  const draw = () => {
+    app.innerHTML = `<div class="hero"><h1 class="title" style="font-size:clamp(34px,8vw,52px)">CHOOSE YOUR HERO</h1>
+      <div class="sub">Hi ${esc(U.rec.n.split(" ")[0])}! Who will travel through time with you?</div></div>
+      <div class="avgrid">${Object.keys(AV).map(k => `<button class="avpick ${pick === k ? "on" : ""}" data-av="${k}">${avSvg(k)}<span>${AV[k][0]}</span></button>`).join("")}</div>
+      <button class="btn big" id="go" ${pick ? "" : "disabled"}>LET'S GO! ▶</button>`;
+    app.querySelectorAll("[data-av]").forEach(b => b.onclick = () => { pick = b.dataset.av; draw(); });
+    $("#go").onclick = () => { ST.av = pick; save(); viewHub(); };
+  };
+  draw();
+}
+
+function codeBox() {
+  const r = U.rec;
+  const partner = r.size === 3 ? "your 2 teammates" : "your partner";
+  return `<div class="card codebox">
+    <div class="lbl">YOUR TEAM NUMBER</div><div class="bignum">${r.teacher ? "00" : r.num}</div>
+    <div class="lbl" style="margin-top:8px">YOUR SECRET WORD</div><div class="word">${esc(r.w)}</div>
+    <ol class="steps">
+      <li><span>At school, find ${r.size === 3 ? "the 2 classmates" : "the classmate"} with team number <b>${r.teacher ? "00" : r.num}</b>.</span></li>
+      <li><span>Swap secret words with ${partner}.</span></li>
+      <li><span>Come back here and tap <b>UNLOCK MY REWARD</b>.</span></li>
+    </ol>
+    ${r.teacher ? '<p class="muted" style="margin:10px 0 0">Teacher demo: type <b>TEST</b> as your partner\'s word.</p>' : ""}
+    <div class="row">${ST.rw ? '<button class="btn teal" data-go="reward">SEE MY TEAM CARD 🏆</button>' : '<button class="btn teal" data-go="unlock">UNLOCK MY REWARD 🔑</button>'}</div></div>`;
+}
+
+function viewHub() {
+  UI = {};
+  const card = md => {
+    const M = MODES[md], n = doneCount(md), tot = M.missions.length, done = n === tot;
+    const info = md === "E" ? "Regular level · about 30 minutes" : "Challenging level · about 35 minutes · earns a ⭐ GOLD STAR";
+    return `<button class="mode ${md}" data-mode="${md}">${MODEICO[md]}<h3>${M.name}</h3><p>${info}</p>
+      <div class="bar"><i style="width:${Math.round(n / tot * 100)}%"></i></div>
+      <p style="margin:6px 0 0">${done ? "✅ Completed! " + ST[md].res.p + "%" : n + " / " + tot + " missions"}</p>
+      <span class="go">${done ? "REPLAY MAP" : n ? "CONTINUE ▶" : "START ▶"}</span></button>`;
+  };
+  app.innerHTML = `${topBar()}
+    <h2 class="white" style="font-size:30px;margin:6px 0 4px">Pick your mode, Time Traveller!</h2>
+    <p class="white" style="margin:0 0 14px;opacity:.9;font-weight:700">Finish a mode to fix the time machine and get your <b style="color:var(--sun)">secret code</b>. You can play both!</p>
+    <div class="modes">${card("E")}${card("H")}</div>
+    ${anyDone() ? codeBox() : `<div class="card codebox"><div style="font-size:44px">🔒</div><b style="font-size:20px">Your secret code is locked</b><p class="muted" style="margin:6px 0 0">Finish Explorer Mode or Hero Mode to unlock it.</p></div>`}
+    <div class="row"><button class="btn ghost" data-act="hero">Change hero</button>${U.rec.teacher ? '<button class="btn ghost" data-act="reset">Reset my test progress</button>' : ""}<button class="btn ghost" data-act="out">Log out</button></div>
+    <div class="foot">Özel PEV Okulları · English · 5th Grade</div>`;
+  app.querySelectorAll("[data-mode]").forEach(b => b.onclick = () => viewMap(b.dataset.mode));
+  bindCommon();
+  window.scrollTo(0, 0);
+}
+function bindCommon() {
+  app.querySelectorAll("[data-go]").forEach(b => b.onclick = () => b.dataset.go === "reward" ? viewReward() : viewUnlock());
+  const h = app.querySelector('[data-act="hero"]'); if (h) h.onclick = viewAvatar;
+  const o = app.querySelector('[data-act="out"]'); if (o) o.onclick = () => { store.del("tt5:last"); U = null; ST = null; viewLogin(); };
+  const rs = app.querySelector('[data-act="reset"]'); if (rs) rs.onclick = () => { const av = ST.av; ST = blank(); ST.av = av; save(); toast("Progress reset"); viewHub(); };
+}
+
+function viewMap(md) {
+  const M = MODES[md];
+  const firstOpen = M.missions.findIndex((_, i) => !ST[md].m[i]);
+  let html = `${topBar()}<div class="mhead"><button class="btn ghost" data-act="home">◀ Home</button><h2>${M.name}</h2><span class="pill">${doneCount(md)}/10</span></div>`;
+  for (const W of WORLDS) {
+    html += `<section class="world"><div class="wban">${WART[W.art]}<div class="cap"><small>WORLD ${W.id} · ${W.tag}</small><b>${W.name}</b></div></div><div class="path">`;
+    M.missions.forEach((m, i) => {
+      if (m.w !== W.id) return;
+      const r = ST[md].m[i];
+      const open = !r && (i === firstOpen || U.rec.teacher);
+      const cls = r ? "done" : open ? "open" : "locked";
+      const st = r ? r.s : 0;
+      const stars = r ? `<span class="stars">${"★".repeat(st)}<span class="off">${"★".repeat(3 - st)}</span></span>` : open ? "<small>Tap to play!</small>" : "<small>🔒 Locked</small>";
+      html += `<button class="node ${cls}" data-i="${i}" ${cls === "locked" ? 'aria-disabled="true"' : ""}><span class="dot">${r ? "✓" : i + 1}${i === firstOpen ? `<span class="me">${avSvg(ST.av)}</span>` : ""}</span><span class="lbl"><small>MISSION ${i + 1}</small><b>${esc(m.title)}</b>${stars}</span></button>`;
+    });
+    html += `</div></section>`;
+  }
+  if (modeDone(md)) html += `<button class="btn big green" data-act="final">🏆 SEE MY SECRET CODE</button>`;
+  app.innerHTML = html;
+  app.querySelector('[data-act="home"]').onclick = viewHub;
+  const f = app.querySelector('[data-act="final"]'); if (f) f.onclick = () => viewLevelDone(md, false);
+  app.querySelectorAll(".node").forEach(b => b.onclick = () => {
+    const i = +b.dataset.i;
+    if (b.classList.contains("locked")) { toast("Finish the mission before this one first! 🔒"); return; }
+    viewMission(md, i);
+  });
+  const cur = app.querySelector(".node.open"); if (cur) setTimeout(() => cur.scrollIntoView({ block: "center", behavior: "smooth" }), 80); else window.scrollTo(0, 0);
+}
+
+/* ---------- missions ---------- */
+function initAns(m) {
+  switch (m.type) {
+    case "sort": return m.items.map(() => -1);
+    case "match": return m.pairs.map(() => null);
+    case "mcq": case "tf": case "write": case "short": return m.items.map(() => null);
+    case "free": return m.items.map(it => it.s);
+    case "order": return m.items.map(() => []);
+    case "bank": case "gap": return m.items.map(it => Array(gapsIn(it.t)).fill(""));
+    case "story": return Array(gapsIn(m.text)).fill("");
+    case "bankstory": return m.lines.map(l => Array(gapsIn(l[1])).fill(""));
+  }
+}
+function units(m) {
+  switch (m.type) {
+    case "sort": case "mcq": case "tf": case "write": case "short": case "order": case "bank": case "gap": return m.items.length;
+    case "match": return m.pairs.length;
+    case "story": return gapsIn(m.text);
+    case "bankstory": return m.lines.length;
+    case "free": return 0;
+  }
+}
+function complete(m, A) {
+  const filled = v => v !== null && v !== undefined && String(v).trim() !== "";
+  switch (m.type) {
+    case "sort": return A.every(v => v >= 0);
+    case "match": case "mcq": case "short": case "write": return A.every(filled);
+    case "tf": return A.every(v => v === true || v === false);
+    case "free": return A.every((v, i) => nrm(v).split(" ").filter(Boolean).length >= 4 && nrm(v) !== nrm(m.items[i].s));
+    case "order": return A.every((v, i) => v.length === m.items[i].w.filter(w => !isPunct(w)).length);
+    case "bank": case "gap": case "bankstory": return A.every(g => g.every(filled));
+    case "story": return A.every(filled);
+  }
+}
+/* grade -> array of {ok, fix} per unit */
+function grade(m, A) {
+  switch (m.type) {
+    case "sort": return m.items.map((it, i) => ({ ok: A[i] === it[1], fix: m.buckets[it[1]] }));
+    case "match": return m.pairs.map((p, i) => ({ ok: A[i] === p[1], fix: p[1] }));
+    case "mcq": return m.items.map((it, i) => ({ ok: A[i] === it.o[0], fix: it.o[0] }));
+    case "tf": return m.items.map((it, i) => ({ ok: A[i] === it[1], fix: it[1] ? "True" : "False" }));
+    case "write": return m.items.map((it, i) => ({ ok: same(A[i], it.a), fix: it.a[0] + (/\?$/.test(it.q) || /^\(\?\)/.test(it.q) || /^Did /.test(it.a[0]) ? "?" : ".") }));
+    case "short": return m.items.map((it, i) => { const t = nrm(A[i]); return { ok: it.k.every(g => g.some(k => t.includes(k))), fix: it.show }; });
+    case "order": return m.items.map((it, i) => { const words = it.w.filter(w => !isPunct(w)); const s = A[i].map(j => words[j]).join(" "); return { ok: same(s, it.a), fix: it.a[0] }; });
+    case "bank": case "gap": return m.items.map((it, i) => ({ ok: it.a.every((alts, g) => same(A[i][g], alts)), fix: fillText(it.t, it.a.map(a => a[0])) }));
+    case "story": return m.a.map((alts, g) => ({ ok: same(A[g], alts), fix: alts[0] }));
+    case "bankstory": { let g = 0; return m.lines.map((l, i) => { const n = gapsIn(l[1]); const ok = A[i].every((v, k) => same(v, m.a[g + k])); const fix = fillText(l[1], m.a.slice(g, g + n).map(a => a[0])); g += n; return { ok, fix }; }); }
+    case "free": return [];
+  }
+}
+function fillText(t, arr) { let k = 0; return t.replace(/___/g, () => arr[k++] || "___"); }
+
+function viewMission(md, i) {
+  const M = MODES[md], m = M.missions[i];
+  const rec = ST[md].m[i];
+  const review = !!rec;
+  let A = review ? rec.ans : (ST[md].d[i] || initAns(m));
+  UI = { md, i, sel: null, gap: null };
+  const P = POWER[m.p];
+  const keyBase = U.rec.sid + ":" + md + ":" + i;
+
+  function persist() { if (!review) { ST[md].d[i] = A; save(); } }
+  function body() {
+    const n = (k) => `<span class="n">${k + 1}</span>`;
+    switch (m.type) {
+      case "mcq": return m.items.map((it, k) => `<div class="q" data-u="${k}"><div class="mk">${n(k)}${esc(it.q)}</div><div class="opts">${shuffle(it.o, keyBase + k).map(o => `<button class="opt ${A[k] === o ? "on" : ""}" data-k="${k}" data-v="${esc(o)}">${esc(o)}</button>`).join("")}</div><div class="fix">${esc(it.o[0])}</div></div>`).join("");
+      case "tf": return `<div class="reading"><h4>📖 Read the story</h4>${esc(m.text)}</div>` + m.items.map((it, k) => `<div class="q" data-u="${k}"><div class="mk">${n(k)}${esc(it[0])}</div><div class="tfrow"><button class="opt ${A[k] === true ? "on" : ""}" data-k="${k}" data-v="1">👍 True</button><button class="opt ${A[k] === false ? "on" : ""}" data-k="${k}" data-v="0">👎 False</button></div><div class="fix">${it[1] ? "True" : "False"}</div></div>`).join("");
+      case "write": return m.items.map((it, k) => `<div class="q" data-u="${k}"><div class="mk">${n(k)}<span class="prompt">${esc(it.q)}</span></div><input class="line" data-k="${k}" value="${esc(A[k] || "")}" autocomplete="off" autocapitalize="sentences" spellcheck="false" placeholder="Write the sentence here"><div class="fix"></div></div>`).join("");
+      case "free": return m.items.map((it, k) => `<div class="q" data-u="${k}"><div class="mk">${n(k)}<b>${esc(it.q)}</b></div><textarea class="line" data-k="${k}" spellcheck="false">${esc(A[k] || "")}</textarea></div>`).join("");
+      case "short": return `<div class="reading"><h4>📖 Read the blog</h4>${esc(m.text)}</div>` + m.items.map((it, k) => `<div class="q" data-u="${k}"><div class="mk">${n(k)}<b>${esc(it.q)}</b></div><input class="line" data-k="${k}" value="${esc(A[k] || "")}" autocomplete="off" spellcheck="false" placeholder="Short answer"><div class="fix"></div></div>`).join("");
+      case "sort": {
+        const chip = k => `<button class="chip ${UI.sel === k ? "sel" : ""}" data-c="${k}" draggable="${review ? "false" : "true"}">${esc(m.items[k][0])}</button>`;
+        const order = shuffle(m.items.map((_, k) => k), keyBase);
+        return `<div class="tray" data-b="-1">${order.filter(k => A[k] < 0).map(chip).join("")}</div>
+          <div class="buckets">${m.buckets.map((b, bi) => `<div class="bucket" data-b="${bi}" role="button" tabindex="0"><h4>${esc(b)}</h4>${order.filter(k => A[k] === bi).map(chip).join("")}</div>`).join("")}</div>`;
+      }
+      case "match": {
+        const used = A.filter(Boolean);
+        const words = shuffle(m.pairs.map(p => p[1]), keyBase);
+        return `<div class="bank">${words.map(w => `<button class="chip ${used.includes(w) ? "used" : ""}" data-w="${esc(w)}">${esc(w)}</button>`).join("")}</div>` +
+          m.pairs.map((p, k) => `<div class="q" data-u="${k}"><div class="mrow mk"><span class="left">${esc(p[0])}</span>→<button class="slot ${A[k] ? "full" : ""} ${UI.gap === k + ":0" ? "sel" : ""}" data-g="${k}:0">${A[k] ? esc(A[k]) : "?"}</button></div><div class="fix">${esc(p[1])}</div></div>`).join("");
+      }
+      case "bank": {
+        return `<div class="bank">${m.bank.map(w => `<button class="chip" data-w="${esc(w)}">${esc(w)}</button>`).join("")}</div>` +
+          m.items.map((it, k) => { let g = 0; const t = esc(it.t).replace(/___/g, () => { const id = k + ":" + g, v = A[k][g++]; return `<button class="slot ${v ? "full" : ""} ${UI.gap === id ? "sel" : ""}" data-g="${id}">${v ? esc(v) : "?"}</button>`; }); return `<div class="q" data-u="${k}"><div class="mk">${n(k)}${t}</div><div class="fix">${esc(fillText(it.t, it.a.map(a => a[0])))}</div></div>`; }).join("");
+      }
+      case "bankstory": {
+        return `<div class="bank">${m.bank.map(w => `<button class="chip" data-w="${esc(w)}">${esc(w)}</button>`).join("")}</div><div class="dlg">` +
+          m.lines.map((l, k) => { let g = 0; const t = esc(l[1]).replace(/___/g, () => { const id = k + ":" + g, v = A[k][g++]; return `<button class="slot ${v ? "full" : ""} ${UI.gap === id ? "sel" : ""}" data-g="${id}">${v ? esc(v) : "?"}</button>`; }); return `<div class="q" data-u="${k}"><div class="say"><span class="who">${esc(l[0])}</span><span class="txt mk">${t}</span></div><div class="fix"></div></div>`; }).join("") + `</div>`;
+      }
+      case "gap": return m.items.map((it, k) => { let g = 0; const t = esc(it.t).replace(/___/g, () => `<input class="gapin" data-k="${k}" data-g="${g}" value="${esc(A[k][g++] || "")}" autocomplete="off" autocapitalize="off" spellcheck="false">`); return `<div class="q" data-u="${k}"><div class="mk">${n(k)}${t}</div><div class="fix"></div></div>`; }).join("");
+      case "story": {
+        let g = 0;
+        const t = esc(m.text).replace(/___/g, () => { const k = g++; return `<span class="num">${k + 1}</span><input class="gapin" data-s="${k}" value="${esc(A[k] || "")}" autocomplete="off" autocapitalize="off" spellcheck="false">`; });
+        return `${m.verbs ? `<div class="verbs">${m.verbs.map(v => `<span>${esc(v)}</span>`).join("")}</div>` : ""}<div class="reading story">${t}</div><div class="q" id="storyfix" style="display:none"></div>`;
+      }
+      case "order": return m.items.map((it, k) => {
+        const words = it.w.filter(w => !isPunct(w)), end = it.w.filter(isPunct).join("");
+        const pool = shuffle(words.map((_, j) => j), keyBase + k);
+        return `<div class="q" data-u="${k}"><div class="mk">${n(k)}<b>Build sentence ${k + 1}</b></div><div class="answer" data-k="${k}">${A[k].map((j, pos) => `<button class="chip" data-k="${k}" data-pos="${pos}">${esc(words[j])}</button>`).join("")}${A[k].length && end ? `<b style="font-size:22px">${esc(end)}</b>` : ""}</div><div class="pool">${pool.map(j => `<button class="chip ${A[k].includes(j) ? "used" : ""}" data-k="${k}" data-j="${j}">${esc(words[j])}</button>`).join("")}</div><div class="fix">${esc(it.a[0])}</div></div>`;
+      }).join("");
+    }
+  }
+  function firstEmpty() {
+    if (m.type === "match") { const k = A.findIndex(v => !v); return k < 0 ? null : k + ":0"; }
+    for (let k = 0; k < A.length; k++) for (let g = 0; g < A[k].length; g++) if (!A[k][g]) return k + ":" + g;
+    return null;
+  }
+  function render() {
+    const y = window.scrollY;
+    if (!review && ["match", "bank", "bankstory"].includes(m.type) && UI.gap === null) UI.gap = firstEmpty();
+    app.innerHTML = `${topBar()}<div class="mhead"><button class="btn ghost" data-act="map">◀ Map</button><h2>${esc(m.title)}</h2><span class="pill">Mission ${i + 1}/10</span></div>
+      <details class="power" ${!review && (i === 0 || M.missions[i - 1].p !== m.p) ? "open" : ""}><summary>⚡ Power-up: ${esc(P.title)} <small style="font-family:Nunito,system-ui,sans-serif;font-size:13px;opacity:.85">(tap)</small></summary><ul>${P.lines.map(l => `<li>${l}</li>`).join("")}</ul></details>
+      <div class="card"><p class="ask">🎯 ${esc(m.ask)}</p><div id="mb">${body()}</div></div>`;
+    window.scrollTo(0, y);
+    bind();
+    actionBar();
+    if (review) showMarks(grade(m, A), true);
+  }
+  function actionBar() {
+    if (review) {
+      const r = ST[md].m[i];
+      layer.innerHTML = `<div class="action"><div class="in"><div class="msg">${m.type === "free" ? "Sent to your teacher ✓" : `${r.c} / ${r.t} correct`} <span class="stars">${"★".repeat(r.s)}<span class="off">${"★".repeat(3 - r.s)}</span></span><small>You finished this mission.</small></div><button class="btn" id="ab">MAP ▶</button></div></div>`;
+      $("#ab").onclick = () => { layer.innerHTML = ""; viewMap(md); };
+      return;
+    }
+    const ready = complete(m, A);
+    layer.innerHTML = `<div class="action"><div class="in"><div class="msg">${ready ? "Ready? Check your answers!" : (m.type === "free" ? "Finish all 4 sentences" : "Answer every question")}<small>${m.type === "free" ? "At least 4 words each" : "Your first try counts for stars"}</small></div><button class="btn green" id="ab" ${ready ? "" : "disabled"}>CHECK ✓</button></div></div>`;
+    $("#ab").onclick = check;
+  }
+  function refreshBar() { const b = $("#ab"); if (!b || review) return; const ready = complete(m, A); b.disabled = !ready; layer.querySelector(".msg").firstChild.textContent = ready ? "Ready? Check your answers!" : (m.type === "free" ? "Finish all 4 sentences" : "Answer every question"); }
+
+  function bind() {
+    app.querySelector('[data-act="map"]').onclick = () => { layer.innerHTML = ""; viewMap(md); };
+    const mb = $("#mb");
+    if (review) { mb.querySelectorAll("button,input,textarea").forEach(e => { if (e.tagName === "BUTTON") e.disabled = true; else e.readOnly = true; }); return; }
+    // option buttons
+    mb.querySelectorAll(".opt").forEach(b => b.onclick = () => { const k = +b.dataset.k; A[k] = m.type === "tf" ? b.dataset.v === "1" : b.dataset.v; persist(); render(); });
+    // text inputs
+    mb.querySelectorAll("input.line,textarea.line").forEach(e => e.oninput = () => { A[+e.dataset.k] = e.value; persist(); refreshBar(); });
+    mb.querySelectorAll("input.gapin").forEach(e => {
+      e.oninput = () => { if (e.dataset.s !== undefined) A[+e.dataset.s] = e.value; else A[+e.dataset.k][+e.dataset.g] = e.value; persist(); refreshBar(); };
+      e.onkeydown = ev => { if (ev.key === "Enter") { ev.preventDefault(); const all = [...mb.querySelectorAll("input.gapin")]; const nx = all[all.indexOf(e) + 1]; if (nx) nx.focus(); } };
+    });
+    mb.querySelectorAll("input.line").forEach(e => e.onkeydown = ev => { if (ev.key === "Enter") { ev.preventDefault(); const all = [...mb.querySelectorAll("input.line")]; const nx = all[all.indexOf(e) + 1]; if (nx) nx.focus(); } });
+    if (m.type === "sort") {
+      mb.querySelectorAll(".chip").forEach(c => {
+        c.onclick = ev => { ev.stopPropagation(); const k = +c.dataset.c; if (UI.sel !== null && UI.sel !== k && A[k] >= 0) { A[UI.sel] = A[k]; UI.sel = null; persist(); render(); return; } if (A[k] >= 0) { A[k] = -1; UI.sel = null; persist(); render(); return; } UI.sel = UI.sel === k ? null : k; render(); };
+        c.ondragstart = ev => { ev.dataTransfer.setData("text/plain", c.dataset.c); };
+      });
+      mb.querySelectorAll(".bucket,.tray").forEach(b => {
+        b.onclick = () => { if (UI.sel === null) { if (b.classList.contains("bucket")) toast("First tap a word, then tap a box!"); return; } A[UI.sel] = +b.dataset.b; UI.sel = null; persist(); render(); };
+        b.ondragover = ev => { ev.preventDefault(); b.classList.add("hot"); };
+        b.ondragleave = () => b.classList.remove("hot");
+        b.ondrop = ev => { ev.preventDefault(); const k = +ev.dataTransfer.getData("text/plain"); A[k] = +b.dataset.b; UI.sel = null; persist(); render(); };
+      });
+    }
+    if (["match", "bank", "bankstory"].includes(m.type)) {
+      const slots = [...mb.querySelectorAll(".slot")];
+      const getV = id => { const [k, g] = id.split(":").map(Number); return m.type === "match" ? A[k] : A[k][g]; };
+      const setV = (id, v) => { const [k, g] = id.split(":").map(Number); if (m.type === "match") A[k] = v; else A[k][g] = v; };
+      const nextEmpty = firstEmpty;
+      slots.forEach(s => s.onclick = () => { const id = s.dataset.g; if (getV(id)) { setV(id, m.type === "match" ? null : ""); persist(); } UI.gap = id; render(); });
+      mb.querySelectorAll(".bank .chip").forEach(c => c.onclick = () => { if (c.classList.contains("used")) return; const id = UI.gap || nextEmpty(); if (!id) { toast("All gaps are full! Tap a gap to change it."); return; } setV(id, c.dataset.w); UI.gap = null; persist(); UI.gap = nextEmpty(); render(); });
+    }
+    if (m.type === "order") {
+      mb.querySelectorAll(".pool .chip").forEach(c => c.onclick = () => { if (c.classList.contains("used")) return; A[+c.dataset.k].push(+c.dataset.j); persist(); render(); });
+      mb.querySelectorAll(".answer .chip").forEach(c => c.onclick = () => { A[+c.dataset.k].splice(+c.dataset.pos, 1); persist(); render(); });
+    }
+  }
+  function showMarks(G, silent) {
+    const mb = $("#mb");
+    if (m.type === "sort") { mb.querySelectorAll(".chip").forEach(c => { const k = +c.dataset.c; c.classList.add(G[k].ok ? "ok" : "bad"); if (!G[k].ok) c.textContent += " → " + G[k].fix; }); return; }
+    if (m.type === "story") {
+      mb.querySelectorAll("input.gapin").forEach(e => { const k = +e.dataset.s; e.classList.add(G[k].ok ? "ok" : "bad"); });
+      const bad = G.map((g, k) => g.ok ? null : `<b>${k + 1}</b> ${esc(g.fix)}`).filter(Boolean);
+      const sf = $("#storyfix"); if (bad.length) { sf.style.display = "block"; sf.className = "q bad"; sf.innerHTML = `<div class="fix" style="display:block">${bad.join(" · ")}</div>`; }
+      return;
+    }
+    G.forEach((g, k) => {
+      const q = mb.querySelector(`.q[data-u="${k}"]`); if (!q) return;
+      q.classList.add(g.ok ? "ok" : "bad");
+      const fx = q.querySelector(".fix"); if (fx && !fx.textContent) fx.textContent = g.fix;
+      q.querySelectorAll(".line,.gapin,.slot,.answer").forEach(e => e.classList.add(g.ok ? "ok" : "bad"));
+      if (m.type === "mcq" || m.type === "tf") q.querySelectorAll(".opt.on").forEach(e => e.classList.add(g.ok ? "ok" : "bad"));
+    });
+  }
+  function check() {
+    if (!complete(m, A)) return;
+    const G = grade(m, A);
+    const t = units(m), c = G.filter(g => g.ok).length;
+    const p = t ? c / t : 1;
+    const s = p >= .9 ? 3 : p >= .7 ? 2 : 1;
+    ST[md].m[i] = { c, t, s, ans: A };
+    delete ST[md].d[i];
+    save();
+    mb_lock();
+    showMarks(G);
+    layer.innerHTML = `<div class="action"><div class="in"><div class="msg">${t ? `${c} / ${t} correct` : "Great writing!"} <span class="stars">${"★".repeat(s)}<span class="off">${"★".repeat(3 - s)}</span></span><small>${t && c < t ? "Look at the green answers, then continue." : "Awesome work!"}</small></div><button class="btn" id="ab">CONTINUE ▶</button></div></div>`;
+    $("#ab").onclick = () => missionDone(md, i);
+  }
+  function mb_lock() { $("#mb").querySelectorAll("button,input,textarea").forEach(e => { if (e.tagName === "BUTTON") e.disabled = true; else e.readOnly = true; }); }
+  render();
+  window.scrollTo(0, 0);
+}
+
+function missionDone(md, i) {
+  const r = ST[md].m[i], M = MODES[md];
+  const last = modeDone(md);
+  layer.innerHTML = `<div class="overlay"><div class="card pop"><div style="font-size:54px">🚀</div><h2>MISSION COMPLETE!</h2>
+    <div class="bigstars">${[0, 1, 2].map(k => `<span class="${k < r.s ? "" : "off"}">⭐</span>`).join("")}</div>
+    <p style="font-weight:800;font-size:20px;margin:4px 0 16px">+${r.c * 10} XP ⚡</p>
+    ${last ? `<button class="btn big green" id="nx">FIX THE TIME MACHINE! 🏆</button>` : `<button class="btn big" id="nx">NEXT MISSION ▶</button><div class="row"><button class="btn ghost" style="color:var(--ink);background:#efeaff" id="mp">Back to map</button></div>`}
+  </div></div>`;
+  if (r.s === 3 || last) confetti();
+  $("#nx").onclick = () => { layer.innerHTML = ""; if (last) finishMode(md); else { const nxt = M.missions.findIndex((_, k) => !ST[md].m[k]); viewMission(md, nxt); } };
+  const mp = $("#mp"); if (mp) mp.onclick = () => { layer.innerHTML = ""; viewMap(md); };
+}
+
+function calcRes(md) {
+  const M = MODES[md];
+  let c = 0, t = 0;
+  M.missions.forEach((m, k) => { const r = ST[md].m[k]; c += r.c; t += r.t; });
+  const fr = M.missions.findIndex(m => m.type === "free");
+  const wr = fr >= 0 ? ST[md].m[fr].ans.map((s, k) => (k + 1) + ") " + s.trim()).join(" | ") : "";
+  ST[md].res = { c, t, p: Math.round(c / t * 100), wr };
+  save();
+}
+function finishModeQuiet(md) { calcRes(md); send(md); }
+function finishMode(md) {
+  const M = MODES[md];
+  let c = 0, t = 0;
+  M.missions.forEach((m, k) => { const r = ST[md].m[k]; c += r.c; t += r.t; });
+  const fr = M.missions.findIndex(m => m.type === "free");
+  const wr = fr >= 0 ? ST[md].m[fr].ans.map((s, k) => (k + 1) + ") " + s.trim()).join(" | ") : "";
+  ST[md].res = { c, t, p: Math.round(c / t * 100), wr };
+  save();
+  send(md);
+  viewLevelDone(md, true);
+}
+
+function viewLevelDone(md, fresh) {
+  const r = ST[md].res;
+  app.innerHTML = `${topBar()}<div class="hero"><div style="font-size:64px">🏆</div><h1 class="title" style="font-size:clamp(34px,8vw,54px)">TIME MACHINE FIXED!</h1>
+    <div class="sub">You finished ${MODES[md].name}! Score: ${r.p}% · ${r.c}/${r.t} correct${md === "H" ? " · ⭐ GOLD STAR earned!" : ""}</div></div>
+    ${U.rec.teacher ? "" : `<p class="white" id="sentmsg" style="text-align:center;font-weight:800;margin:-6px 0 14px">${ST[md].sent ? "✅ Your results were sent to your teacher." : "📨 Sending your results to your teacher…"}</p>`}
+    ${codeBox()}
+    <div class="row"><button class="btn ghost" data-act="home">◀ Home</button>${md === "E" && !modeDone("H") ? '<button class="btn" data-act="hero2">Try HERO MODE ⚡</button>' : ""}</div>`;
+  if (fresh) confetti();
+  bindCommon();
+  app.querySelector('[data-act="home"]').onclick = viewHub;
+  const h2 = app.querySelector('[data-act="hero2"]'); if (h2) h2.onclick = () => viewMap("H");
+  window.scrollTo(0, 0);
+  if (!U.rec.teacher && !ST[md].sent) { const tick = (n) => setTimeout(() => { const el = $("#sentmsg"); if (!el) return; if (ST[md].sent) el.textContent = "✅ Your results were sent to your teacher."; else if (n < 10) tick(n + 1); else el.textContent = "📨 We'll send your results when you're online again."; }, 1500); tick(0); }
+}
+
+function viewUnlock(msg) {
+  if (!anyDone()) { viewHub(); return; }
+  const r = U.rec;
+  app.innerHTML = `${topBar()}<div class="hero"><div style="font-size:60px">🔑</div><h1 class="title" style="font-size:clamp(34px,8vw,52px)">UNLOCK YOUR REWARD</h1>
+    <div class="sub">Team number: <b style="color:var(--sun)">${r.teacher ? "00" : r.num}</b> · Your word: <b style="color:var(--sun)">${esc(r.w)}</b></div></div>
+    <form class="card login" id="uf" autocomplete="off"><label for="pw">Type ${r.size === 3 ? "a teammate's" : "your partner's"} secret word</label>
+    <input class="field" id="pw" autocapitalize="characters" spellcheck="false" placeholder="e.g. ROCKET" style="text-transform:uppercase;font-weight:800;letter-spacing:2px">
+    <div class="err" id="er">${msg ? esc(msg) : ""}</div><button class="btn big teal" type="submit">UNLOCK 🔓</button></form>
+    <div class="row"><button class="btn ghost" data-act="home">◀ Home</button></div>`;
+  app.querySelector('[data-act="home"]').onclick = viewHub;
+  $("#uf").onsubmit = e => {
+    e.preventDefault();
+    const w = nameNorm($("#pw").value).join("");
+    if (!w) return;
+    if (w === nameNorm(r.w).join("")) { $("#er").textContent = "That's YOUR word! 😄 Type your partner's secret word."; return; }
+    const hit = (DATA.teams[r.t] || []).find(x => x.h === hkey(w));
+    if (!hit) { $("#er").textContent = `That's not the right word. Find team number ${r.teacher ? "00" : r.num} and ask again!`; return; }
+    try { ST.rw = dec(hit.x, w); save(); viewReward(true); } catch (err) { $("#er").textContent = "Something went wrong. Try again!"; }
+  };
+}
+
+function viewReward(fresh) {
+  const w = ST.rw; if (!w) { viewUnlock(); return; }
+  const gold = modeDone("H");
+  app.innerHTML = `${topBar()}<div class="tcard pop">${gold ? '<div class="gold" title="Gold star">⭐</div>' : ""}
+    <div class="animal">${ANIMAL[w.animal] || "⭐"}</div>
+    <h2>${esc(w.team)}</h2><div class="members">${w.members.map(esc).join(" &amp; ")}</div>
+    <div class="msg">You have completed your mission!</div>
+    <div class="sw"><div class="k">YOUR CLASS SECRET WORD</div><div class="v">#${w.idx} · ${esc(w.word)}</div>
+    <p style="margin:6px 0 0;font-weight:700">Your class needs all 12 words to reveal the secret sentence. Bring word <b>#${w.idx}</b> to class!</p></div>
+    ${gold ? '<p style="font-weight:800;margin:12px 0 0">⭐ GOLD STAR: you finished Hero Mode!</p>' : '<p style="font-weight:800;margin:12px 0 0">Finish Hero Mode to add a ⭐ GOLD STAR to your card!</p>'}</div>
+    <div class="row"><button class="btn ghost" data-act="home">◀ Home</button>${!gold ? '<button class="btn" data-act="hero2">Play HERO MODE ⚡</button>' : ""}</div>`;
+  if (fresh) confetti();
+  app.querySelector('[data-act="home"]').onclick = viewHub;
+  const h2 = app.querySelector('[data-act="hero2"]'); if (h2) h2.onclick = () => viewMap("H");
+  window.scrollTo(0, 0);
+}
+
+viewLogin();
+}
+</script>
+</body>
+</html>
