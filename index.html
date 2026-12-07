@@ -493,7 +493,8 @@ let UI = {};
 const blank = () => ({ av: null, E: { m: {}, d: {} }, H: { m: {}, d: {} }, rw: null });
 const skey = () => "tt5:" + U.rec.sid;
 function save() { store.set(skey(), ST); }
-function totalXP() { let x = 0; for (const md of ["E", "H"]) for (const k in ST[md].m) { const r = ST[md].m[k]; x += r.xp !== undefined ? r.xp : r.c * 10; } return x; }
+function recXP(md, r) { const base = r.xp !== undefined ? r.xp : r.c * 10; return md === "H" && !r.v ? base * 2 : base; }
+function totalXP() { let x = 0; for (const md of ["E", "H"]) for (const k in ST[md].m) x += recXP(md, ST[md].m[k]); return x; }
 const modeDone = md => MODES[md].missions.every((_, i) => ST[md].m[i]);
 const doneCount = md => MODES[md].missions.filter((_, i) => ST[md].m[i]).length;
 const anyDone = () => modeDone("E") || modeDone("H");
@@ -590,7 +591,7 @@ function viewHub() {
   UI = {};
   const card = md => {
     const M = MODES[md], n = doneCount(md), tot = M.missions.length, done = n === tot;
-    const info = md === "E" ? "Regular level · about 30 minutes" : "Challenging level · about 35 minutes · earns a ⭐ GOLD STAR";
+    const info = md === "E" ? "Regular level · about 30 minutes · ⚡ 10 XP per correct answer" : "Challenging level · about 35 minutes · ⚡ 20 XP per correct answer · earns a ⭐ GOLD STAR";
     return `<button class="mode ${md}" data-mode="${md}">${MODEICO[md]}<h3>${M.name}</h3><p>${info}</p>
       <div class="bar"><i style="width:${Math.round(n / tot * 100)}%"></i></div>
       <p style="margin:6px 0 0">${done ? "✅ Completed! " + ST[md].res.p + "%" : n + " / " + tot + " missions"}</p>
@@ -702,7 +703,7 @@ function viewMission(md, i) {
   let A = review ? rec.ans : (ST[md].d[i] || initAns(m));
   if (!ST[md].z) ST[md].z = {};
   let Z = review ? { tr: rec.tr || [], st: rec.st || [], wr: [] } : (ST[md].z[i] || { tr: [], st: [], wr: [] });
-  const XPC = typeof LEVELS !== "undefined" ? LEVELS[md].xpc : 10;
+  const XPC = typeof LEVELS !== "undefined" ? LEVELS[md].xpc : (md === "H" ? 20 : 10);
   const maxTry = u => (m.type === "tf" || (m.type === "mcq" && m.items[u].o.length === 2)) ? 1 : 3;
   const W = [0, 1, .5, .2];
   UI = { md, i, sel: null, gap: null };
@@ -934,7 +935,7 @@ function viewMission(md, i) {
     let xp = 0; for (let u = 0; u < t; u++) if (Z.st[u] === "ok") xp += Math.floor(XPC * W[Z.tr[u]]);
     if (typeof LEVELS !== "undefined") xp += LEVELS[md].star[s - 1];
     if (typeof rankOf === "function") UI.rankBefore = rankOf(totalXP())[1];
-    ST[md].m[i] = { c, t, s, ans: A, xp, st: Z.st, tr: Z.tr };
+    ST[md].m[i] = { c, t, s, ans: A, xp, st: Z.st, tr: Z.tr, v: 2 };
     delete ST[md].d[i]; delete ST[md].z[i];
     save();
     UI.justDone = true;
@@ -950,7 +951,7 @@ function missionDone(md, i) {
   const last = modeDone(md);
   layer.innerHTML = `<div class="overlay"><div class="card pop"><div style="font-size:54px">🚀</div><h2>MISSION COMPLETE!</h2>
     <div class="bigstars">${[0, 1, 2].map(k => `<span class="${k < r.s ? "" : "off"}">⭐</span>`).join("")}</div>
-    <p style="font-weight:800;font-size:20px;margin:4px 0 4px">+${r.xp !== undefined ? r.xp : r.c * 10} XP ⚡</p><p class="muted" style="margin:0 0 14px;font-weight:700">${r.t ? `${r.c} / ${r.t} right on the first try` : ""}</p>
+    <p style="font-weight:800;font-size:20px;margin:4px 0 4px">+${recXP(md, r)} XP ⚡</p><p class="muted" style="margin:0 0 14px;font-weight:700">${r.t ? `${r.c} / ${r.t} right on the first try` : ""}</p>
     ${last ? `<button class="btn big green" id="nx">FIX THE TIME MACHINE! 🏆</button>` : `<button class="btn big" id="nx">NEXT MISSION ▶</button><div class="row"><button class="btn ghost" style="color:var(--ink);background:#efeaff" id="mp">Back to map</button></div>`}
   </div></div>`;
   if (r.s === 3 || last) confetti();
