@@ -500,6 +500,35 @@ const doneCount = md => MODES[md].missions.filter((_, i) => ST[md].m[i]).length;
 const anyDone = () => modeDone("E") || modeDone("H");
 const clsLabel = c => c === "5A" ? "5/A" : c === "5B" ? "5/B" : c;
 
+/* ---------- restore link (teacher-issued, one student) ---------- */
+const RESTORE = {"c1a9afd0cae57": "6pl6Qf/jktq7NoyX4xjpqiltF1c82N7cRqIPCj7UzKRX5USeGdxBFkHMEut15A=="};
+let RS = null;
+try { const m = location.hash.match(/restore=([A-Za-z0-9]+)/); if (m) { RS = m[1].toUpperCase(); store.set("tt5:rs", RS); } else RS = store.get("tt5:rs"); } catch (e) { }
+function applyRestore() {
+  if (!RS) return;
+  const blob = RESTORE[hkey("rs:" + RS)];
+  if (!blob) { store.del("tt5:rs"); RS = null; return; }
+  let p; try { p = dec(blob, "rs:" + RS); } catch (e) { return; }
+  if (p.sid !== U.rec.sid) { toast("This restore link belongs to another student."); return; }
+  const md = p.md, M = MODES[md];
+  if (!modeDone(md)) {
+    const ts = M.missions.map(m => units(m));
+    let wrong = p.t - p.c;
+    M.missions.forEach((m, i) => {
+      const t = ts[i], w = Math.min(wrong, t > 2 ? 1 : 0); wrong -= w;
+      const c = t - w, pc = t ? c / t : 1;
+      ST[md].m[i] = { c, t, s: pc >= .9 ? 3 : pc >= .7 ? 2 : 1, ans: initAns(m), xp: c * 10, st: [], tr: [], v: 2, rx: 1 };
+    });
+    ST[md].d = {}; ST[md].z = {};
+    ST[md].res = { c: p.c, t: p.t, p: Math.round(p.c / p.t * 100), wr: "" };
+    ST[md].sent = true; ST[md].pend = false;
+  }
+  if (p.pw && !ST.rw) { const hit = (DATA.teams[U.rec.t] || []).find(x => x.h === hkey(p.pw)); if (hit) try { ST.rw = dec(hit.x, p.pw); } catch (e) { } }
+  save(); store.del("tt5:rs"); RS = null;
+  try { history.replaceState(null, "", location.pathname + location.search); } catch (e) { }
+  toast("Your progress is back! 🎉");
+}
+
 function tryLogin(raw) {
   const toks = nameNorm(raw);
   if (toks.length < 2) return null;
@@ -511,6 +540,7 @@ function tryLogin(raw) {
 function start(u) {
   U = u; store.set("tt5:last", u.key);
   ST = Object.assign(blank(), store.get(skey()) || {});
+  applyRestore();
   for (const md of ["E", "H"]) if (modeDone(md) && !ST[md].res) finishModeQuiet(md);
   retrySend();
   if (!ST.av) viewAvatar(); else viewHub();
@@ -550,6 +580,7 @@ function viewLogin(msg) {
       <label for="nm">Type your name and surname</label>
       <input class="field" id="nm" autocapitalize="words" spellcheck="false" placeholder="e.g. Ali Turgut">
       <div class="err" id="er">${msg ? esc(msg) : ""}</div>
+      ${RS ? '<p style="margin:0 0 10px;font-weight:800;color:#2e9e5b">🔄 Restore link ready! Type your name to get your progress back.</p>' : ""}
       <button class="btn big" type="submit">START THE ADVENTURE 🚀</button>
     </form>
     <div class="tags"><span class="tag">🗺️ 3 worlds</span><span class="tag">🎯 10 missions</span><span class="tag">🔑 a secret code</span></div>
@@ -699,6 +730,7 @@ function fillText(t, arr) { let k = 0; return t.replace(/___/g, () => arr[k++] |
 function viewMission(md, i) {
   const M = MODES[md], m = M.missions[i];
   const rec = ST[md].m[i];
+  if (rec && rec.rx) { toast("This mission is done ✅ Your results are saved with your teacher."); return; }
   const review = !!rec;
   let A = review ? rec.ans : (ST[md].d[i] || initAns(m));
   if (!ST[md].z) ST[md].z = {};
